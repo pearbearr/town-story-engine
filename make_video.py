@@ -74,12 +74,18 @@ def make_voice(d):
     return True
 
 
+def has_voice(d):
+    """Is there a real voice at audio/vo_raw.* yet? An empty file left behind by a voice that failed doesn't count."""
+    sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+    import make_voice as MV
+    return MV.voice_file(d) is not None
+
+
 def cmd_voice(a):
     d = clip_dir(a.name)
     if not os.path.exists(os.path.join(d, "script.txt")):
         sys.exit("no script.txt in %s yet: run  python make_video.py new %s --script your_script.txt" % (d, a.name))
-    have = glob.glob(os.path.join(d, "audio", "vo_raw.*"))
-    if not have or a.redo:
+    if a.redo or not has_voice(d):
         make_voice(d)
     subprocess.run([sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"),
                     str(a.target)], check=True)
@@ -93,7 +99,7 @@ def cmd_dub(a):
     c = json.load(open(cfg[0], encoding="utf8"))
     open(os.path.join(d, "script.txt"), "w", encoding="utf8").write(" ".join(c["beats"]))
     os.makedirs(os.path.join(d, "audio"), exist_ok=True)
-    if not glob.glob(os.path.join(d, "audio", "vo_raw.*")):
+    if not has_voice(d):
         make_voice(d)   # tip: pick a voice that speaks the language in settings.json first
     subprocess.run([sys.executable, os.path.join(B, "tools", "dub.py"), d], check=True)
 

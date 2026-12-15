@@ -14,6 +14,7 @@ If the picked one fails, the free ones are tried next, so you always get a voice
 """
 import argparse
 import asyncio
+import glob
 import json
 import os
 import sys
@@ -39,6 +40,24 @@ KOKORO_FILES = {
     "kokoro-v1.0.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
     "voices-v1.0.bin": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
 }
+MIN_BYTES = 2000  # a real voice file is bigger than this; a smaller vo_raw file is junk left by a voice that failed
+
+
+def voice_file(clip):
+    """The clip's voice (<clip>/audio/vo_raw.*), or None if there is no real one yet. An empty or tiny file, left
+    behind by a voice that failed, doesn't count. Sorted, so the same file is picked every time."""
+    for path in sorted(glob.glob(os.path.join(clip, "audio", "vo_raw.*"))):
+        if os.path.getsize(path) >= MIN_BYTES:
+            return path
+    return None
+
+
+def _remove_made(out_dir):
+    """Delete the files the voices below make (vo_raw.mp3 / vo_raw.wav)."""
+    for name in ("vo_raw.mp3", "vo_raw.wav"):
+        path = os.path.join(out_dir, name)
+        if os.path.exists(path):
+            os.remove(path)
 
 
 def edge(text, voice, speed, out_dir):
@@ -46,7 +65,7 @@ def edge(text, voice, speed, out_dir):
     rate = "%+d%%" % round((speed - 1.0) * 100)
     path = os.path.join(out_dir, "vo_raw.mp3")
     asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
-    if os.path.getsize(path) < 2000:
+    if os.path.getsize(path) < MIN_BYTES:
         raise RuntimeError("Microsoft sent back an empty voice file")
     return path
 
@@ -106,9 +125,7 @@ def make(clip, provider=None, voice=None, speed=None):
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
     out_dir = os.path.join(clip, "audio")
     os.makedirs(out_dir, exist_ok=True)
-    for old in ("vo_raw.mp3", "vo_raw.wav"):
-        if os.path.exists(os.path.join(out_dir, old)):
-            os.remove(os.path.join(out_dir, old))
+    _remove_made(out_dir)
     order = [provider] + [p for p in ("edge", "kokoro") if p != provider]
     for i, p in enumerate(order):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
@@ -119,6 +136,10 @@ def make(clip, provider=None, voice=None, speed=None):
             return path
         except Exception as e:  # noqa: BLE001  (try the next free one)
             print("the %s voice did not work: %s" % (p, e))
+            _remove_made(out_dir)  # it can leave an empty vo_raw file behind, which would break the next run
+        except KeyboardInterrupt:
+            _remove_made(out_dir)  # stopped half-way: don't keep a half-made voice for next time
+            raise
     sys.exit("No voice could be made. Check your internet, or record yourself and save it as "
              + os.path.join(out_dir, "vo_raw.mp3"))
 
