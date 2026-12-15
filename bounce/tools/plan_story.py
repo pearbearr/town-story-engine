@@ -631,13 +631,14 @@ def build_beat(plan, i):
             reactions.append((t, a))
         elif verb == "stand":
             SI.stand_up(a, t, face=d.get("face"))
-        elif verb in ("lie", "sleep"):              # {"x", "y", "z" (bed top 2.5), "yaw"} or {"on": "bed"}
+        elif verb in ("lie", "sleep"):              # {"x", "y", "z" (bed top 2.5), "yaw", "dur"} or {"on": "bed"}
             if d.get("on") == "bed":
                 lx, ly, lz, lyaw = -8.6, -3.6, 2.6, 0.0
             else:
                 lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                 lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
-            done = U.lie(a, t, lx, ly, lz, lyaw, face="sleep" if verb == "sleep" else d.get("face"))
+            done = U.lie(a, t, lx, ly, lz, lyaw, dur=d.get("dur", 0.45),    # "dur": 0 at 0 = already lying
+                         face="sleep" if verb == "sleep" else d.get("face"))
             if verb == "sleep":
                 U.sleep_layer(a, done, dur)
         elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice

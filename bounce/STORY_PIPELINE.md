@@ -178,7 +178,7 @@ Characters use the furniture and do the thing the line says, instead of standing
 |---|---|---|
 | sit | `{"do": "sit", "on": "chair3"}` | seats in `core/propinfo.py` SEATS: dining_room chair1-5 (behind the table), park bench1-4, school_front bench, bedroom bed (edge); `"floor"`; `"swing1"`/`"swing2"` on a swing_set prop in the beat (hands go up on the chains) |
 | stand | `{"do": "stand"}` | gets up from sitting |
-| lie / sleep | `{"do": "sleep", "on": "bed"}` or `{"do": "lie", "x", "y", "z", "yaw"}` | on the back; sleep adds the closed-eye `sleep` face and breathing |
+| lie / sleep | `{"do": "sleep", "on": "bed"}` or `{"do": "lie", "x", "y", "z", "yaw"}` | on the back; sleep adds the closed-eye `sleep` face and breathing; `"dur": 0` with `"at": 0` starts the beat already lying (someone still down from the last beat) |
 | eat | `{"do": "eat", "item": "cookie", "until": "w9"}` | hand to mouth, repeated |
 | ride | `{"do": "ride", "to": [x, y], "until": "w9"}` | pedals a library bike that follows him |
 | give | `{"do": "give", "to": "mia", "item": "pizza_slice"}` | they turn to each other, the item changes hands |
