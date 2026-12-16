@@ -66,7 +66,8 @@ def _pit(wall, deep, glow):
     B = Batch("ts_pit_floor")
     B.cone((hx, hy, -24.0), r, r, 0.2, glow, sides=40)
     B.build(shadows=False)
-    S.point((hx, hy, -9.0), "#c084fc", 4000.0, 2.0)
+    glow_light = S.point((hx, hy, -9.0), "#c084fc", 4000.0, 2.0)
+    glow_light.data.use_shadow = False                # it's underground: its shadows are never seen (and cost a lot)
 
 
 def _rim(B, rng, stone1, stone2, crack):
