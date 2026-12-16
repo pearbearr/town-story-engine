@@ -380,9 +380,11 @@ def _make_hole(aname):
 # a pit only for a real sink: dance dips and crouches (a few tenths of a stud per body size) never open one, and
 # actors standing in a pit the set already has (bake "no_pit") don't get a second one
 NO_PIT = set(data.get("no_pit", []))
+SINKERS = set(data["sinkers"]) if "sinkers" in data else None    # only people who really sink get a pit
 for aname in rigs:
-    lim = 0.4 * rigs[aname]["scale"]
-    if aname not in NO_PIT and any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -lim for fr in frames):
+    if aname in NO_PIT or (SINKERS is not None and aname not in SINKERS):
+        continue
+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -593,7 +595,7 @@ def _apply_frame(scn, *_):
             root, objs = HOLES[name]
             depth = -st["loc"][2]
             ksc = rigs[name]["scale"]
-            show = vis and depth > 0.4 * ksc
+            show = vis and depth > 0.08
             for o in objs:
                 o.hide_render = not show
             if show:

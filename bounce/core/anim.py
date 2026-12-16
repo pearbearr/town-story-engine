@@ -689,7 +689,8 @@ class Scene:
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
                     held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
-                    no_pit=[a.name for a in self.actors if getattr(a, "no_pit", False)])
+                    no_pit=[a.name for a in self.actors if getattr(a, "no_pit", False)],
+                    sinkers=[a.name for a in self.actors if getattr(a, "sink_keys", None) or getattr(a, "sink_start", 0)])
 
     def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):
         """Body-overlap check: pairs of visible actors whose posed boxes (shrunk by `shrink` studs) overlap by more
