@@ -43,6 +43,7 @@ What `--fix` does and what to tell the person:
 | Python packages | installed with pip automatically | nothing, just wait |
 | FFmpeg | `winget install Gyan.FFmpeg` (Windows) / `brew install ffmpeg` (Mac) | "Installing FFmpeg, the free tool that glues the pictures and sound into a video." |
 | Blender | `winget install BlenderFoundation.Blender` (Windows) / `brew install --cask blender` (Mac) | "Installing Blender, the free 3D program that draws the video. It's big (about 400 MB), so this can take a few minutes." |
+| Blender too old (before 5) | `winget upgrade BlenderFoundation.Blender` (Windows) / `brew upgrade --cask blender` (Mac, only if brew installed it) | "Your Blender is too old to draw these videos, so I'm updating it to the newest one." |
 
 If winget/brew isn't available or the install fails, walk them through it by hand, one click at a time:
 
@@ -51,6 +52,10 @@ downloaded, open the file and click Next, Next, Install, Finish (keep all the no
 done!" Then run the check again. If Blender is installed somewhere unusual (Steam, a portable folder), find the
 `blender.exe` path (look in `C:\Program Files\Blender Foundation\`, Steam's `steamapps\common\Blender`) and put it in
 `settings.json` under `"blender"`.
+
+**"Blender X is too old (need 5 or newer)":** the video needs Blender 5 or newer. If `--fix` couldn't update it,
+do the same as "Blender by hand" above to get the newest one. If `settings.json` has a `"blender"` path pointing at
+the old one, change it to the new one (or empty it).
 
 **FFmpeg by hand (Windows):** open PowerShell yourself and run `winget install Gyan.FFmpeg`. If winget is missing,
 tell them to install "App Installer" from the Microsoft Store, then try again.
@@ -93,6 +98,7 @@ Run `python make_video.py demo` (run it in the background if your tool allows lo
 - If it fails: read the error, fix the cause (usually a missing program: back to Step 2), and run it again.
   Common ones:
   - "Blender was not found": Step 2.
+  - "Blender X is too old" or an error about `BLENDER_EEVEE`: Blender is older than 5. Step 2.
   - "No voice could be made": no internet. Try `"provider": "kokoro"` or check their connection.
   - Render takes forever / computer freezes: set `"render_jobs": 1` in settings.json.
 

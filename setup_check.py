@@ -1,7 +1,7 @@
 """Checks that everything this project needs is on your computer, and fixes what it can.
 
     python setup_check.py           look only, change nothing
-    python setup_check.py --fix     also install what is missing (Python packages, FFmpeg, Blender)
+    python setup_check.py --fix     also install what is missing (Python packages, FFmpeg, Blender) and update an old Blender
     python setup_check.py --kokoro  also set up the free offline voice (Kokoro, ~340 MB download)
 
 Every line says OK, or what is wrong and exactly what to do about it.
@@ -110,15 +110,35 @@ def check_ffmpeg(fix):
     bad("FFmpeg (puts the video and sound together)", how)
 
 
+BLENDER_MIN = 5  # blender_render.py uses the "BLENDER_EEVEE" engine name, which Blender 4.x calls "BLENDER_EEVEE_NEXT"
+
+
+def blender_version(exe):
+    """Ask Blender for its version: ("5.0.1", 5), or raises if it would not start."""
+    out = subprocess.run([exe, "-b", "--factory-startup", "--python-expr",
+                          "import bpy;print('BLV', bpy.app.version_string)"],
+                         capture_output=True, text=True, timeout=180).stdout
+    ver = next((l.split("BLV", 1)[1].strip() for l in out.splitlines() if l.startswith("BLV")), "?")
+    return ver, (int(ver.split(".")[0]) if ver[:1].isdigit() else 0)
+
+
+def get_blender(upgrade):
+    """Install Blender (or, with upgrade=True, update the old one) with winget or brew, if we can."""
+    if have_winget():
+        run(["winget", "upgrade" if upgrade else "install", "-e", "--id", "BlenderFoundation.Blender",
+             "--accept-source-agreements", "--accept-package-agreements"])
+    elif MAC and shutil.which("brew"):
+        if not upgrade:
+            run(["brew", "install", "--cask", "blender"])
+        elif subprocess.run(["brew", "list", "--cask", "blender"], capture_output=True).returncode == 0:
+            run(["brew", "upgrade", "--cask", "blender"])  # only works if brew installed it in the first place
+
+
 def check_blender(fix):
     import settings
     exe = settings.blender_exe(required=False)
     if not exe and fix:
-        if have_winget():
-            run(["winget", "install", "-e", "--id", "BlenderFoundation.Blender", "--accept-source-agreements",
-                 "--accept-package-agreements"])
-        elif MAC and shutil.which("brew"):
-            run(["brew", "install", "--cask", "blender"])
+        get_blender(upgrade=False)
         exe = settings.blender_exe(required=False)
     if not exe:
         return bad("Blender (the free 3D program that draws the video)",
@@ -126,15 +146,18 @@ def check_blender(fix):
                    "settings. Already installed somewhere unusual? Put its full path in settings.json under "
                    "\"blender\".")
     try:
-        out = subprocess.run([exe, "-b", "--factory-startup", "--python-expr",
-                              "import bpy;print('BLV', bpy.app.version_string)"],
-                             capture_output=True, text=True, timeout=180).stdout
-        ver = next((l.split("BLV", 1)[1].strip() for l in out.splitlines() if l.startswith("BLV")), "?")
+        ver, major = blender_version(exe)
+        if major and major < BLENDER_MIN and fix:
+            get_blender(upgrade=True)
+            exe = settings.blender_exe(required=False) or exe
+            ver, major = blender_version(exe)
     except Exception as e:  # noqa: BLE001
         return bad("Blender is installed but would not start (%s)" % e, "Reinstall Blender from blender.org.")
-    major = int(ver.split(".")[0]) if ver[:1].isdigit() else 0
-    if major and major < 4:
-        return bad("Blender %s is too old (need 4.2 or newer)" % ver, "Install the newest Blender from blender.org.")
+    if major and major < BLENDER_MIN:
+        fix_msg = "Install the newest Blender from blender.org."
+        if settings.load().get("blender"):
+            fix_msg += " Then remove the old \"blender\" path from settings.json (or point it at the new one)."
+        return bad("Blender %s is too old (need %d or newer)" % (ver, BLENDER_MIN), fix_msg)
     ok("Blender %s" % ver)
 
 

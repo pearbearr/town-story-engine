@@ -55,7 +55,7 @@ Your finished video appears at `bounce/clips/<name>/out.mp4` (1080x1920, ready f
 | the brain (script, staging) | (needs Claude Pro) | Claude API key also works in Claude Code |
 | voice | **Microsoft voices** via edge-tts: free, no account | **Kokoro**: free, offline, runs on your PC · **ElevenLabs**: best quality, free plan ~10 min/month, then paid |
 | music | a soft background bed is made for you | drop any instrumental in `audio/music.mp3` (free: YouTube Audio Library, pixabay.com/music) |
-| drawing the video | **Blender** (free) | |
+| drawing the video | **Blender 5 or newer** (free) | |
 | characters | 33 included; mix and match into new ones | any Roblox item with a free Roblox API key ([CHARACTERS.md](CHARACTERS.md)) |
 
 Change the voice in `settings.json` (Claude can do it for you: *"use a girl's voice"*, *"switch to Kokoro"*).
