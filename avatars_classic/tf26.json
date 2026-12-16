@@ -1,0 +1,19 @@
+{
+  "name": "tf26",
+  "role": "townsfolk grown-up (background extra)",
+  "height": 1.2,
+  "body_colors": {
+    "head": "#7A4A2A",
+    "torso": "#7A4A2A",
+    "left_arm": "#7A4A2A",
+    "right_arm": "#7A4A2A",
+    "left_leg": "#7A4A2A",
+    "right_leg": "#7A4A2A"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf26_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf26_pants.png"
+}

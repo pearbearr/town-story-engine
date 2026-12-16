@@ -1,0 +1,21 @@
+{
+  "name": "gus",
+  "role": "Grandpa Gus, the clock keeper (never_be_late)",
+  "height": 1.1,
+  "body_colors": {
+    "head": "#E8B996",
+    "torso": "#E8B996",
+    "left_arm": "#E8B996",
+    "right_arm": "#E8B996",
+    "left_leg": "#E8B996",
+    "right_leg": "#E8B996"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    86095903432829,
+    82104552249669
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/gus_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/gus_pants.png"
+}

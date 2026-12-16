@@ -4,3 +4,5 @@
 - `bodyfall_*`, `whoosh_*`, `bird_*`, `fire_alarm`, `bus_pass`, `amb_*`: BigSoundBank.com (Joseph Sardin), royalty-free, free for commercial use. Do not resell the raw sounds.
 
 Rebuild with `python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>`.
+
+- `bell_*`, `ice_freeze_*`, `ice_shatter_*`, `clock_tick_*`, `gear_grind_*`, `clock_spin_*`: synthesized from scratch by `tools/make_clock_sfx.py` (no recorded samples), free to use like CC0.

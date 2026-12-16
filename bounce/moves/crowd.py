@@ -9,6 +9,7 @@ Times are scene-local seconds. Extras are named x0, x1 ... (never collide with s
 along the lane so some are in frame on the first frame, walk at their own pace, and keep walking past the end of
 the segment (lanes are long). Main actors stay inside info["stage"]; lanes sit outside the acting line.
 """
+import os
 import random
 
 import setinfo
@@ -16,7 +17,24 @@ import walk as W
 import act as A
 import sit as SI
 
-EXTRAS = ["ben", "zoe", "theo", "nora", "kai", "lily", "milo", "ivy", "dex", "teacher", "principal", "mayor", "jax"]
+BUNDLED_EXTRAS = ["ben", "zoe", "theo", "nora", "kai", "lily", "milo", "ivy", "dex", "teacher", "principal", "mayor",
+                  "jax"]
+_AV = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets",
+                   "avatars_classic")
+
+
+def _townsfolk():
+    try:
+        return sorted(n for n in os.listdir(_AV) if n.startswith("tf") and n[2:].isdigit()
+                      and os.path.exists(os.path.join(_AV, n, "avatar.json")))
+    except OSError:
+        return []
+
+
+# Background people are the simple townsfolk (tf01, tf02...: tools/make_townsfolk.py) when they are there, so the
+# background never looks like a story's own cast. Without them: the bundled cast. A plan's "extras" list overrides.
+TOWNSFOLK = _townsfolk()
+EXTRAS = TOWNSFOLK if len(TOWNSFOLK) >= 8 else BUNDLED_EXTRAS
 _count = {}
 
 

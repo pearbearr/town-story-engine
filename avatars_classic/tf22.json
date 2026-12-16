@@ -1,0 +1,19 @@
+{
+  "name": "tf22",
+  "role": "townsfolk kid (background extra)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#5C3A21",
+    "torso": "#5C3A21",
+    "left_arm": "#5C3A21",
+    "right_arm": "#5C3A21",
+    "left_leg": "#5C3A21",
+    "right_leg": "#5C3A21"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    78195816190825
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf22_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf22_pants.png"
+}

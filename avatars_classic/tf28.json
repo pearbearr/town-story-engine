@@ -1,0 +1,19 @@
+{
+  "name": "tf28",
+  "role": "townsfolk grown-up (background extra)",
+  "height": 1.1,
+  "body_colors": {
+    "head": "#F3D3BD",
+    "torso": "#F3D3BD",
+    "left_arm": "#F3D3BD",
+    "right_arm": "#F3D3BD",
+    "left_leg": "#F3D3BD",
+    "right_leg": "#F3D3BD"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    6794704014
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf28_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf28_pants.png"
+}

@@ -1131,8 +1131,8 @@ def update_movers(t, cam_pos, target):
         x, y, z = _mover_pos(m["keys"], t)
         hx, hy, hz = m["half"]
         lo, hi = (x - hx, y - hy, z), (x + hx, y + hy, z + 2 * hz)
-        if ((x - target[0]) ** 2 + (y - target[1]) ** 2) ** 0.5 < 3.0:
-            m["blocked"] = False                  # it IS the shot's subject: always visible
+        if m.get("noblock") or ((x - target[0]) ** 2 + (y - target[1]) ** 2) ** 0.5 < 3.0:
+            m["blocked"] = False                  # it IS the shot's subject (or an effect): always visible
             continue
         near = sum((cam_pos[i] - (x, y, z + hz)[i]) ** 2 for i in range(3)) ** 0.5 < 5.0
         block = near or _seg_hits_box(cam_pos, end, lo, hi)
@@ -1150,6 +1150,8 @@ def occluder_blocks(g, cam_pos, target):
 
 
 def mover_blocks(m, t, cam_pos, target):
+    if m.get("noblock"):                          # effects (fire) are see-through in spirit: never hidden
+        return False
     x, y, z = _mover_pos(m["keys"], t)
     if ((x - target[0]) ** 2 + (y - target[1]) ** 2) ** 0.5 < 3.0:
         return False
@@ -1215,7 +1217,8 @@ def update_cutaways(cam_pos, target=None):
 
 
 def _sign(p, fps):
-    """Floating sign (plan "signs"): bold text on a dark rounded panel, facing the +y camera side, pops in."""
+    """Floating sign (plan "signs"): bold text on a dark rounded panel, pops in. Faces +y turned by p["yaw"] (blender_render
+    sets it toward the camera of the frames that show the sign)."""
     import sets_school
     x, y, z = p["pos"]
     sz = p.get("size", 1.0)
@@ -1231,6 +1234,7 @@ def _sign(p, fps):
     t = sets_school.text(txt, (0, 0.2, -0.45 * sz), 1.15 * sz, "#ffffff", emit=2.5)
     t.parent = root
     root.location = (x, y, z)
+    root.rotation_euler = (0.0, 0.0, math.radians(p.get("yaw", 0.0)))     # blender_render turns it to the camera
     s0 = p.get("show", 0.0)
     for (tt, sc) in ((max(0.0, s0 - 0.01), 0.001), (s0, 0.2), (s0 + 0.12, 1.2), (s0 + 0.22, 1.0)):
         root.scale = (sc, sc, sc)
@@ -1286,18 +1290,29 @@ def prop(p, fps=24):
         wings = [o for o in _all_children(r) if o.name.startswith("bugwing")]
         if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
             t_end = p["path"][-1][0]
-            rate = p.get("flap", 7.0)
             for i in range(int(t_end * fps) + 2):
-                for w in wings:
+                for w in wings:               # a pivot may carry its own beat (the dragon: slow and wide)
                     sx = w.get("side", 1)
-                    w.rotation_euler = (0, math.radians(-sx * (30 + 25 * math.sin(i / fps * 2 * math.pi * rate))),
-                                        math.radians(sx * 10))           # V-shaped, beating around 30 deg up
+                    rate = w.get("flap", p.get("flap", 7.0))
+                    ang = w.get("flap_base", 30.0) + w.get("flap_amp", 25.0) * math.sin(i / fps * 2 * math.pi * rate)
+                    w.rotation_euler = (0, math.radians(-sx * ang),
+                                        math.radians(sx * w.get("flap_sweep", 10.0)))   # V-shaped, ~30 deg up
                     w.keyframe_insert("rotation_euler", frame=i + 1)
+        flick = [o for o in _all_children(r) if o.get("flicker") is not None]
+        if flick and p.get("path"):           # flames (creatures.fire): every part wobbles on every frame
+            t_end = p["path"][-1][0]
+            for i in range(int(t_end * fps) + 2):
+                for o in flick:
+                    ph = o["flicker"] * 2 * math.pi
+                    u = i / fps * 2 * math.pi
+                    a = 0.13 * math.sin(u * 7.0 + ph) + 0.07 * math.sin(u * 11.3 + 2.1 * ph)
+                    o.scale = (1.0 + a, 1.0 + 1.4 * a, 1.0 - 0.6 * a)
+                    o.keyframe_insert("scale", frame=i + 1)
         if p.get("kind") == "turkey" and p.get("path"):
             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
                                                              for k in p["path"]], half=(1.6 * sc, 1.6 * sc, 1.9 * sc),
-                               vis=p.get("vis")))
+                               vis=p.get("vis"), noblock=bool(r.get("noblock"))))   # fire never hides
         if p.get("vis") and p.get("kind") != "turkey":   # timed visibility keys (turkeys: per-frame, see MOVERS)
             obs = _all_children(r)
             for o in obs:
@@ -1454,6 +1469,128 @@ def build_effects(data):
                     sc = rad * (1.0 + 0.45 * j / max(1, frames - 1))
                     ob.scale = (sc, sc, sc)
                     ob.keyframe_insert("scale", frame=f0 + j)
+        elif kind in ("frost", "shatter"):
+            _ice_burst(e, f0, fps, rng, kind)
+
+
+# ------------------------------------------------------------------ ice bursts (never_be_late, 2026-12-16)
+_ICE_MATS = {}
+
+
+def _ice_mats():
+    if not _ICE_MATS:
+        cry = emit_mat("ice_crystal", "#e4f7ff", 5.0)
+        chunk = mat("ice_chunk", "#bfe8ff", rough=0.08, emit=0.0, spec=0.9)
+        b = chunk.node_tree.nodes["Principled BSDF"]
+        b.inputs["Alpha"].default_value = 0.78
+        b.inputs["Emission Color"].default_value = hexcol("#d8f3ff")
+        b.inputs["Emission Strength"].default_value = 0.55
+        try:
+            chunk.surface_render_method = "BLENDED"
+        except Exception:
+            pass
+        mist = mat("ice_mist", "#eaf6ff", rough=1.0, emit=0.5, spec=0.1)
+        mist["no_haze"] = True
+        me = bpy.data.meshes.new("ice_cube")
+        s = 0.5
+        v = [(-s, -s, -s), (s, -s, -s), (s, s, -s), (-s, s, -s), (-s, -s, s), (s, -s, s), (s, s, s), (-s, s, s)]
+        me.from_pydata(v, [], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+        me.materials.append(chunk)
+        dm = bpy.data.meshes.new("ice_diamond")         # long octahedron: a frost crystal
+        dv = [(0, 0, 1), (0, 0, -1), (0.32, 0, 0), (-0.32, 0, 0), (0, 0.32, 0), (0, -0.32, 0)]
+        dm.from_pydata(dv, [], [(0, 2, 4), (0, 4, 3), (0, 3, 5), (0, 5, 2), (1, 4, 2), (1, 3, 4), (1, 5, 3), (1, 2, 5)])
+        dm.materials.append(cry)
+        _ICE_MATS.update(cube=me, diamond=dm, mist=mist)
+    return _ICE_MATS
+
+
+def _ice_burst(e, f0, fps, rng, kind):
+    """frost: crystals flash out of the body and fade (someone freezes solid). shatter: ice chunks burst off the
+    body, tumble, land on the floor and melt away (someone thaws). pos = the person's feet; h = body height."""
+    M = _ice_mats()
+    px, py, pz = e["pos"]
+    h = e.get("h", 5.0)
+    scale = e.get("scale", 1.0)
+    if kind == "frost":
+        n = e.get("n", 14)
+        dur = max(6, int(round(e.get("dur", 0.55) * fps)))
+        for i in range(n):
+            ob = _link(bpy.data.objects.new("frost", M["diamond"]))
+            ob.visible_shadow = False
+            a = 2 * math.pi * i / n + rng.uniform(-0.4, 0.4)
+            z = pz + rng.uniform(0.3, h)
+            p0 = Vector((px + math.cos(a) * 0.9, py + math.sin(a) * 0.6, z))
+            p1 = p0 + Vector((math.cos(a), math.sin(a), rng.uniform(-0.1, 0.5))) * rng.uniform(1.0, 2.2) * scale
+            rot = (rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), a)
+            sz = rng.uniform(0.22, 0.42) * scale
+            _key_life(ob, f0, f0 + dur)
+            for f in range(f0, f0 + dur + 1):
+                u = (f - f0) / dur
+                ob.location = p0.lerp(p1, _ease_out(u))
+                ob.rotation_euler = (rot[0], rot[1] + u * 1.5, rot[2])
+                s = sz * min(1.0, 0.3 + u / 0.15) * (1.0 if u < 0.5 else max(0.0, 1 - (u - 0.5) / 0.5))
+                ob.scale = (s, s, s)
+                ob.keyframe_insert("location", frame=f)
+                ob.keyframe_insert("rotation_euler", frame=f)
+                ob.keyframe_insert("scale", frame=f)
+    else:
+        n = e.get("n", 18)
+        g = 34.0
+        life = e.get("dur", 1.0)
+        nf = max(8, int(round(life * fps)))
+        for i in range(n):
+            ob = _link(bpy.data.objects.new("shard", M["cube"]))
+            ob.visible_shadow = False
+            a = 2 * math.pi * i / n + rng.uniform(-0.35, 0.35)
+            z0 = pz + rng.uniform(0.4, h)
+            p = Vector((px + math.cos(a) * 0.8, py + math.sin(a) * 0.5, z0))
+            v = Vector((math.cos(a) * rng.uniform(3.0, 7.5), math.sin(a) * rng.uniform(3.0, 7.5),
+                        rng.uniform(1.5, 7.0))) * scale
+            spin = Vector((rng.uniform(-9, 9), rng.uniform(-9, 9), rng.uniform(-6, 6)))
+            sz = rng.uniform(0.22, 0.55) * scale
+            dims = (sz * rng.uniform(0.7, 1.3), sz * rng.uniform(0.7, 1.3), sz * rng.uniform(0.7, 1.3))
+            _key_life(ob, f0, f0 + nf)
+            rest = None
+            last_rot = (0.0, 0.0, 0.0)
+            for j in range(nf + 1):
+                t = j / fps
+                if rest is None:
+                    q = p + v * t + Vector((0, 0, -0.5 * g * t * t))
+                    if q.z < pz + dims[2] * 0.5 and t > 0.05:
+                        rest = Vector((q.x, q.y, pz + dims[2] * 0.5))
+                if rest is not None:
+                    q = rest                                           # lying still on the floor
+                else:
+                    last_rot = tuple(spin * t)
+                melt = 1.0 if j < nf * 0.6 else max(0.0, 1 - (j - nf * 0.6) / (nf * 0.4))
+                ob.location = q
+                ob.rotation_euler = last_rot
+                ob.scale = (dims[0] * melt, dims[1] * melt, dims[2] * melt)
+                ob.keyframe_insert("location", frame=f0 + j)
+                ob.keyframe_insert("rotation_euler", frame=f0 + j)
+                ob.keyframe_insert("scale", frame=f0 + j)
+    # a cold puff of mist around the body either way
+    nm = e.get("mist", 0)                 # off by default: the puffs read as snowballs
+    dur = max(6, int(round(0.6 * fps)))
+    for i in range(nm):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1)
+        ob = bpy.context.object
+        bpy.ops.object.shade_smooth()
+        ob.data.materials.append(M["mist"])
+        ob.visible_shadow = False
+        a = 2 * math.pi * i / nm + rng.uniform(-0.3, 0.3)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        p0 = Vector((px, py, pz + rng.uniform(0.5, h * 0.8))) + d * 0.7
+        p1 = p0 + d * rng.uniform(1.0, 1.8) * scale + Vector((0, 0, rng.uniform(0.2, 0.7)))
+        sz = rng.uniform(0.28, 0.45) * scale
+        _key_life(ob, f0, f0 + dur)
+        for f in range(f0, f0 + dur + 1):
+            u = (f - f0) / dur
+            ob.location = p0.lerp(p1, _ease_out(u))
+            s = sz * min(1.0, 0.4 + u / 0.2 * 0.6) * (1.0 if u < 0.4 else max(0.0, 1 - (u - 0.4) / 0.6) ** 1.4)
+            ob.scale = (s, s, s * 0.85)
+            ob.keyframe_insert("location", frame=f)
+            ob.keyframe_insert("scale", frame=f)
 
 
 def update_effects(frame, data, fr):

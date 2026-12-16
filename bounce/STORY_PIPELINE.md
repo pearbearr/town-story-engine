@@ -178,7 +178,7 @@ Characters use the furniture and do the thing the line says, instead of standing
 |---|---|---|
 | sit | `{"do": "sit", "on": "chair3"}` | seats in `core/propinfo.py` SEATS: dining_room chair1-5 (behind the table), park bench1-4, school_front bench, bedroom bed (edge); `"floor"`; `"swing1"`/`"swing2"` on a swing_set prop in the beat (hands go up on the chains) |
 | stand | `{"do": "stand"}` | gets up from sitting |
-| lie / sleep | `{"do": "sleep", "on": "bed"}` or `{"do": "lie", "x", "y", "z", "yaw"}` | on the back; sleep adds the closed-eye `sleep` face and breathing |
+| lie / sleep | `{"do": "sleep", "on": "bed"}` or `{"do": "lie", "x", "y", "z", "yaw"}` | on the back; sleep adds the closed-eye `sleep` face and breathing; `"dur": 0` with `"at": 0` starts the beat already lying (someone still down from the last beat) |
 | eat | `{"do": "eat", "item": "cookie", "until": "w9"}` | hand to mouth, repeated |
 | ride | `{"do": "ride", "to": [x, y], "until": "w9"}` | pedals a library bike that follows him |
 | give | `{"do": "give", "to": "mia", "item": "pizza_slice"}` | they turn to each other, the item changes hands |
@@ -366,6 +366,89 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
   invisible framing box. Shoot it with `{"on": "prop:maze_ring", "size": "wide", "height": "top"}`.
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
+
+### Pip kit: lizard, dragon, fire (2026-12-15)
+
+Built for "weakest_monster". Creature styles in `render/creatures.py`, used through `"turkeys"` like the others.
+- `lizard` (Pip): a tiny cute green lizard, 1.9 tall and 4.9 long at scale 1. Scale 0.45 is hamster-sized next to
+  a kid (0.55-0.6 reads better in wide shots). `lizard:glow` is the same lizard lit up green and gold, with
+  sparkles and a ring on the ground.
+- `dragon`: Pip grown up, same greens. Head top 6.8, horns 7.9 at scale 1, so scale 5-5.5 towers over the
+  Gatekeeper at 3.5. Wings beat slowly by themselves. `dragon:roar` opens the jaw. The mouth is 4.35 ahead and
+  5.05 up per unit of scale: put the fire there, with the same yaw.
+- `fire`: flame pointing forward from its back end, 1.5 long at scale 1. It flickers, and the line-of-sight rule
+  never hides it. Scale 0.2 at Pip's nose is a sneeze spark. Scale 10-14 is the dragon's breath; grow it with
+  `"scale_keys": [["w5", 0.05], ["w7", 1]]`.
+- **Swap** lizard -> glow -> dragon with show/hide on the same word, ideally on a cut or with a `flash` fx.
+  Lengths match when the glow lizard reaches scale 4 and the dragon starts at 2.
+- **Framing**: a small creature in a `frames` box should start 1 stud under the floor, for example
+  `{"pos": [x, y, -1], "size": [1.3, 2.3, 2.2]}` for Pip at 0.45. Without that, the framer's 1.2 studs of "hair"
+  push it out of the bottom of the frame. Frame the dragon at size `medium` or a number from 0.5 to 0.9, never
+  `wide`, which puts the camera 150+ studs away in the haze.
+- **Picture words**: lizard, dragon, horns/spikes (dragon), wings (+dragon), fire/flame/spark (fire).
+- **Test**: `python bounce/run.py bounce/scenes/dragontest.py --fps 24 --sheet-only` (stills),
+  `MODE=grow ... --fps 8` (the transformation) and `MODE=fire ... --fps 12` (fire breath).
+
+### Clock tower kit: ice, bell, clock hands (2026-12-16)
+
+Built for "never_be_late" (`bounce/clips/never_be_late/make_plan.py` writes its plan.json: a good example of
+helpers for repeated staging).
+- **Sets** (details in each `render/setlib/<set>.py` docstring):
+  - `clock_square` (looks day, dusk, night): a plaza under a clock tower. Dial centre (0, -29.6, 36), radius 7.5.
+    Road y -25..-15 (`"bus_y": -17.5`), bus stop shelter x 10.5..15.5, school door at x -20 (y -5..1), shops at
+    x +20, clear zone x -13..13, y -12..11. Frame the dial with a `frames` box and height 22.
+  - `clock_room` (looks room, hall_night; plain night lights it badly): inside the tower, behind the glowing dial
+    (glass at y -15.6). Bell beam at y -5, z 20.4. The lever at (4, -5) is worked from (5.8, -4.4) facing -x:
+    shoot that from world az 45. Someone on the top stair tread (9.7, -1.5) facing -x: world az 50.
+  - `clock_stairs`: 13 steps rising toward +x (screen-left), step k has its top at z = k over x 2k-15..2k-13,
+    landing z 14 from x 13. Back wall y -4, walk y -3..3. Climbers face yaw -90: follow them at az 40-45 with
+    `"follow": 0.3, "follow_z": 1.0`, or the head leaves the frame.
+- **Ice verbs**: `freeze`, `thaw`, `statue` (pose + face, `"burst": true` adds frost, sparkle and sound). Beat
+  keys `frozen`, `statues` (frozen townsfolk), `statues_thaw` (they burst free one after another). See the
+  plan_story docstring.
+- **Props**: `clock_hand_min`, `clock_hand_hr` (turn with path pitch; on the outside dial yaw -90 and pitch =
+  degrees clockwise from 12; inside the tower pitch = minus that), `gear`, `lever_base` + `lever_arm` (path
+  pitch), `bell` and `bell_legs` (Mr. Tock's legs sticking out), `bell_rope`, `door_school`, and hand props
+  `hair_dryer`, `top_hat`, `pocket_watch`, `soup_bowl`, `megaphone`, plus `backpack` / `_b` / `_y`.
+- **Hanging props**: `propinfo` gives the bell a negative `base` (its bottom is 6.95 studs below the axle), so
+  "prop:bell" shots and the checks look at the bell itself, not the air above the axle.
+- **Background people**: 28 simple townsfolk (`tf01`..`tf28`, made by `tools/make_townsfolk.py`) are the default
+  extras, so the crowd never looks like the main cast. A plan's `"extras": [...]` picks others.
+- **Sounds**: bell, ice_freeze, ice_shatter, clock_tick, gear_grind, clock_spin (`tools/make_clock_sfx.py`).
+- **Lessons from the check** (80 problems down to 0):
+  - Two people facing each other (hug, handing over) can't both face one camera. Shoot one of them, or pass the
+    item at a cut with `hold` + `"until"`.
+  - Plan shots turn the camera 45 or 90 degrees by themselves when a cast member blocks it. That turn is what
+    causes most back-of-head shots, so place people where it never has to.
+  - A shot on one actor plus a tall prop or frames box judges TINY on that actor: use size `close` for a 20-stud
+    box (the bell).
+  - A seated body is much wider than a standing one (arms back on the floor): leave about 3 studs around it.
+- **Lessons from the preview** (things `check` can't see; look at the contact sheets for them):
+  - **Pits:** the renderer draws a hole in the floor only when someone stays below the floor for 0.4 s or more
+    (sinking, standing on the lower stair treads). Running strides and jump crouches dip below z 0 for a moment
+    and used to flash a hole under the runner.
+  - **Signs turn to face the camera** (the average direction of the cameras that show them; a sign's own `yaw`
+    still wins). So a sign between the camera and a person covers that person: put it above the head or off to
+    the side, never at face height in front. Keep the words inside the frame: about size 0.5-0.7 over someone in
+    a medium or close shot, and 1-2 on the tower dial. A push-in or punch makes a sign grow past the edges, and
+    a person who jumps (`shock`) rises into a sign that sits just above the head. Signs under the dial (z 26)
+    fall out of the bottom of the frame; use z 27.5-28.5.
+  - **Cameras inside buildings:** the school steps (x -20..-17, up to z 1.5) swallow a "ground" camera. A follow
+    camera on a runner lags behind, so the runner reaches the camera. A wide shot of people spread over 16 studs
+    puts the camera in the houses at y 34 unless it is `high`. On the stairs a camera within 0.6 of a tread's
+    front edge shows a dark blur.
+  - **A runner coming at the camera:** frame them where they stop (`"pose_at"`) and point the camera along the run
+    (az near 0). Otherwise they start outside the frame.
+  - **Held props in a close-up:** a held item sits in front of the hand, toward the camera. From az 15+ it falls
+    out of a close frame; shoot from az near 0 (world).
+  - **Held tools point straight out of the right fist** (classic Roblox tool hold). A long one (megaphone) seen
+    from the holder's left side points off the edge of a medium frame; film from the right side (az -40 or so)
+    so it crosses in front of the chest. The item appears once the arm is up, and a hold from the first frame
+    of a beat starts with the arm already up. Two-arm pose pairs are (left, right): `{"arms.swing": (0, 88)}`
+    raises the right arm, the one that holds. A `thaw` relaxes the arms, so a held item drops to the person's
+    side; add `"relax": false` to keep it up.
+  - **The lever's red knob** (4.25 up the arm) sits about 2.3 studs to one side of the base. Keep walkers and
+    faces clear of it. At pitch 32 it is at (6.25, -5, 4.9).
 
 ## 4. Render
 

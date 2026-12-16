@@ -1,0 +1,20 @@
+{
+  "name": "tock",
+  "role": "Mr. Tock, the mean new clock keeper (never_be_late villain)",
+  "height": 1.25,
+  "body_colors": {
+    "head": "#E3CDBB",
+    "torso": "#E3CDBB",
+    "left_arm": "#E3CDBB",
+    "right_arm": "#E3CDBB",
+    "left_leg": "#E3CDBB",
+    "right_leg": "#E3CDBB"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    90827338006970,
+    129917196677493
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tock_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tock_pants.png"
+}

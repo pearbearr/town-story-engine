@@ -1,0 +1,10 @@
+{
+  "use": "the stair shaft inside the clock tower: one long wooden staircase climbing toward +x (screen-left), seen side-on (racing up the tower, running late); look room = day, hall_night = moonlit night",
+  "look": "room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-14, -3, 14, 3],
+  "regions": [[[-60, -60, -13, 60], "concrete"]],
+  "lanes": [],
+  "spots": []
+}

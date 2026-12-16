@@ -457,14 +457,15 @@ def _install_move(cam, t0, move, amount, drift, roll, orbit, orbit_drift, pan, t
 
 
 def _cut(S, t, v, subjects, kind, move="push", amount=None, drift=None, roll=0.0, orbit=None, orbit_drift=None,
-         pan=0.0, tilt=0.0, dolly=None, decay=None, follow=None, lead=None, start=None, fg=None):
+         pan=0.0, tilt=0.0, dolly=None, decay=None, follow=None, lead=None, start=None, fg=None, follow_z=None):
     cam = S.cut(t, **v)
     _install_move(cam, t if start is None else start, move, amount, drift, roll, orbit, orbit_drift, pan, tilt,
                   dolly, decay)
     subs = subjects if isinstance(subjects, (list, tuple)) else [subjects]
     if follow:
         actor = next(s for s in subs if _is_actor(s))
-        _follow(S, cam, actor, t, alpha=P["follow_alpha"] if follow is True else float(follow), lead=lead)
+        _follow(S, cam, actor, t, alpha=P["follow_alpha"] if follow is True else float(follow), lead=lead,
+                wz=follow_z, dead=0.0 if follow_z else None)
     cam.info = dict(t=t, kind=kind, subjects=[s for s in subs if _is_actor(s)], frame=v, fg=fg)
     _check_clear(S, cam, t)
     return cam
@@ -473,7 +474,7 @@ def _cut(S, t, v, subjects, kind, move="push", amount=None, drift=None, roll=0.0
 def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amount=None, drift=None,
          roll=0.0, fov=None, side=0.0, el=None, face_y=None, backing=False, width=None, world_az=False,
          orbit=None, orbit_drift=None, pan=0.0, tilt=0.0, dolly=None, decay=None, follow=None, lead=None,
-         start=None, fg=None, pose_t=None, top_y=None):
+         start=None, fg=None, pose_t=None, top_y=None, follow_z=None):
     """Hard cut at t to a camera on `subject` (actor, box prop or a list = two-shot / group) that opens at FULL
     speed and eases out exponentially (velocity x0.85/fr: 85 % of the move done by fr 12), then drifts at a
     constant rate forever. The framing given (see `frame`) is where the ease-out SETTLES.
@@ -481,6 +482,7 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
     -15 %); drift: %/fr after (push 0.35, pull 0.30, orbit 0.22 out). roll: deg/fr creep. orbit: deg of az in
     the ease-out (orbit move 20); orbit_drift: deg/fr. pan/tilt: deg riding the ease-out (ref ratio ~0: keep 0).
     follow: True = damped follow of the first actor (0.15/fr, z 0.35, lead room `lead` 0.12 of frame width).
+    follow_z: how much of the subject's height change the follow tracks (default 0.35; 1.0 for stair climbs).
     fg: an actor/prop that should be foreground (check() warns if it is not in frame).
     pose_t: frame the pose the subject has at this time instead of at t (e.g. the seated pose of a sit that
     starts in the shot).
@@ -489,7 +491,7 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
     v = frame(S, subject, t if pose_t is None else pose_t, size, height, az, fov, side, el, face_y, backing,
               width, world_az, top_y)
     return _cut(S, t, v, subject, "shot", move, amount, drift, roll, orbit, orbit_drift, pan, tilt, dolly, decay,
-                follow, lead, start, fg)
+                follow, lead, start, fg, follow_z)
 
 
 def ots(S, t, subject, over, side="right", size=0.30, fov=55.0, height=None, move="push", amount=None,

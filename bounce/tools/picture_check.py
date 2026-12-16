@@ -72,12 +72,20 @@ def _evidence(b):
         ev.add("creature:" + style.partition(":")[0])
         if tk.get("walk"):                               # a creature walking counts as walking (the Gatekeeper)
             ev.update({"verb:walk", "verb:run"} if tk.get("speed", 5.5) > 7 else {"verb:walk"})
+        zs = [float(v) for _w, v in tk.get("z_keys", [])] + [float(tk.get("z", 0.0))]
+        if tk.get("hover") or max(zs) >= 2.0:            # a creature up in the air counts as flying
+            ev.add("verb:fly")
         if style.partition(":")[0] in ("beetle", "ladybug", "firefly", "cootie", "queen"):  # (dog is not a bug)
             ev.add("creature:bug")
     if b.get("bus") is not None:
         ev.add("bus")
+    verbs = {d.get("do") for d in b.get("do", [])}
+    if b.get("frozen") or b.get("statues") or verbs & {"freeze", "statue", "thaw"}:
+        ev.add("ice")                                    # someone is (or becomes) frozen solid
+    if b.get("statues_thaw") is not None or "thaw" in verbs:
+        ev.add("thaw")
     life = b.get("life", [0, 0])
-    if b.get("followers") or (life and sum(life) >= 6):
+    if b.get("followers") or (life and sum(life) >= 6) or len(b.get("statues") or []) >= 6:
         ev.add("crowd")
     return ev
 

@@ -16,6 +16,8 @@ import glob
 import math
 import os
 import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 import numpy as np
@@ -44,7 +46,7 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
-_font_cache = {}
+_tls = threading.local()           # per-thread font cache: captions() draws frames on several threads
 
 
 def _setvar(f, var):
@@ -57,6 +59,9 @@ def _setvar(f, var):
 def _font(style, cap_px):
     """Font whose capital H is cap_px tall."""
     key = (style, cap_px)
+    _font_cache = getattr(_tls, "fonts", None)
+    if _font_cache is None:
+        _font_cache = _tls.fonts = {}
     if key in _font_cache:
         return _font_cache[key]
     for path, var in STYLES[style]["fonts"]:
@@ -186,18 +191,23 @@ def captions(fdir, data):
     if not caps and not flashes:
         return
     fps = data["fps"]
-    for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
+
+    def one(f):
         t = (int(os.path.basename(f)[:-4]) - 1) / fps
         live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
         fa, fcol = _flash_alpha(flashes, t)
         if not live and fa <= 0:
-            continue
+            return
         img = Image.open(f).convert("RGBA")
         if fa > 0:
             img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
         if live:
             _draw_caps(img, live, t, fps)
-        img.convert("RGB").save(f)
+        img.convert("RGB").save(f, compress_level=1)      # fast save: these PNGs only feed the encoder
+
+    # threads, like grade.py: PNG decode/encode run outside the GIL, so frames are captioned in parallel
+    with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
+        list(ex.map(one, sorted(glob.glob(os.path.join(fdir, "*.png")))))
 
 
 def sheet(fdir, out, fps, per=None, cols=6, w=180):

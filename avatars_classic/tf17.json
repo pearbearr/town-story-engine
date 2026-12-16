@@ -1,0 +1,19 @@
+{
+  "name": "tf17",
+  "role": "townsfolk kid (background extra)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#8D5524",
+    "torso": "#8D5524",
+    "left_arm": "#8D5524",
+    "right_arm": "#8D5524",
+    "left_leg": "#8D5524",
+    "right_leg": "#8D5524"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15069727041
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf17_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf17_pants.png"
+}

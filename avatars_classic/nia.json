@@ -1,0 +1,19 @@
+{
+  "name": "nia",
+  "role": "Nia, best friend who is always early (never_be_late)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#8D5B3E",
+    "torso": "#8D5B3E",
+    "left_arm": "#8D5B3E",
+    "right_arm": "#8D5B3E",
+    "left_leg": "#8D5B3E",
+    "right_leg": "#8D5B3E"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    82563746282309
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/nia_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/nia_pants.png"
+}

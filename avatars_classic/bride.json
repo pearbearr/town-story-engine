@@ -1,0 +1,19 @@
+{
+  "name": "bride",
+  "role": "the bride, still waiting at the altar",
+  "height": 1.05,
+  "body_colors": {
+    "head": "#F2CFB6",
+    "torso": "#F2CFB6",
+    "left_arm": "#F2CFB6",
+    "right_arm": "#F2CFB6",
+    "left_leg": "#F2CFB6",
+    "right_leg": "#F2CFB6"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    112754742554681
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/bride_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/bride_pants.png"
+}

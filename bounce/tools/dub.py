@@ -31,6 +31,7 @@ B = os.path.dirname(HERE)
 ROOT = os.path.dirname(B)
 sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
 sys.path.insert(0, HERE)
+import make_voice as MV  # noqa: E402
 import narrate as N  # noqa: E402
 
 dst = os.path.abspath(sys.argv[1])
@@ -67,7 +68,10 @@ def norm(w):
 
 # ---------------------------------------------------------------- 1. voice: tidy pauses, keep the natural pace
 src_tm = json.load(open(os.path.join(src, "timings.json")))
-raw = glob.glob(os.path.join(A, "vo_raw.*"))[0]
+raw = MV.voice_file(dst)  # skips an empty vo_raw file left behind by a voice that failed
+if not raw:
+    sys.exit("This dub has no voice yet (no vo_raw.mp3 or vo_raw.wav with sound in it, in %s). Put the translated "
+             "narration there, or run:  python make_video.py dub %s" % (A, os.path.basename(dst)))
 a = N.tidy(read(raw, SR), SR, maxp)
 d0 = len(a) / SR
 target = float(os.environ.get("DUB_TARGET", src_tm["duration"]))

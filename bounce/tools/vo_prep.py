@@ -15,13 +15,17 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+import make_voice as MV  # noqa: E402
 import narrate as N  # noqa: E402
 
 clip, script = sys.argv[1], sys.argv[2]
 target = float(sys.argv[3]) if len(sys.argv) > 3 else 89.0
 maxp = float(sys.argv[4]) if len(sys.argv) > 4 else 0.22
 A = os.path.join(clip, "audio")
-raw = [os.path.join(A, f) for f in os.listdir(A) if f.startswith("vo_raw")][0]
+raw = MV.voice_file(clip)  # skips an empty vo_raw file left behind by a voice that failed
+if not raw:
+    sys.exit("This video has no voice yet (no vo_raw.mp3 or vo_raw.wav with sound in it, in %s). Make one with:  "
+             "python make_video.py voice %s" % (A, os.path.basename(os.path.normpath(clip))))
 SR = N.SR
 
 

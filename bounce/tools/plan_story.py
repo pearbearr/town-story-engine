@@ -18,10 +18,12 @@ plan.json
             {"who": "leo", "do": "face", "face": "love", "at": "w5"},
             {"who": "leo", "do": "fall", "at": "w9"}],                          fall: the IMPACT lands at that word
      "shots": [{"at": "w0", "on": "leo", "size": "medium", "height": "chest", "az": 45, "follow": true}],  optional
+                                (a follow tracks 35 % of height changes; "follow_z": 1.0 tracks all of a stair climb)
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "bus": "w2",               a school bus passes behind (school_front)
      "sfx": [["sparkle", "w5", 0.5]],
-     "look": "hall_night"}      optional look override
+     "look": "hall_night",      optional look override
+     "fx": [{"kind": "sparkle", "at": "w5", "pos": [0, 0, 3], "n": 6, "area": 1.5}]}   also dust, impact, flash
   ]
 }
 
@@ -31,6 +33,15 @@ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (ou
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+Ice (never_be_late): freeze (dur, quiet: frozen solid in the pose they have at "at", even mid-air), thaw (relax,
+quiet, face: the ice bursts off), statue (pose, face: already frozen from "at"). Beat keys: "frozen": {"gus":
+["reach", "shock"]} (a cast member is a statue from the start; poses in STATUE: run run_l leap walk reach coat
+sneeze scared cover wave point hold cheer trip shrug think yawn watch phone hands_hips stand), "statues": [[x, y,
+yaw(, pose, face, avatar)], ...] (frozen townsfolk extras), "statues_thaw": "w5" or {"at", "step", "from": [x, y]},
+"raised": {"tock": 12} (stands that high), "bus_y": -20 (where the bus drives). On the clock_stairs set feet
+follow the steps by themselves.
+Plan keys: "extras": ["tf01", ...] = who the background people are (default: the townsfolk, tools/make_townsfolk.py).
+Shot extras: "kick": "w3" (impact hit), "punch": "w3" (reaction push), "shake": ["w2", "w6"] (camera shake).
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -198,12 +209,14 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
     """Waddle keys: start (t, x, y, yaw); legs [(t, x, y)] walk to each point from t; pecks [t]. Body bobs and
     rocks while walking, a peck pitches the whole bird forward. Keys every 1/12 s."""
     t0, x, y, yaw = start
-    plan = []                         # (t_start, t_end, x0, y0, x1, y1)
+    plan = []                         # (t_start, t_end, x0, y0, x1, y1, fixed yaw or None)
     cx, cy, ct = x, y, t0
-    for (t, x1, y1) in legs:
+    for leg in legs:
+        t, x1, y1 = leg[:3]
+        fy = leg[3] if len(leg) > 3 else None      # a 4th value keeps that facing (moving backwards / sideways)
         ts = max(t, ct)
         d = math.hypot(x1 - cx, y1 - cy)
-        plan.append((ts, ts + d / speed, cx, cy, x1, y1))
+        plan.append((ts, ts + d / speed, cx, cy, x1, y1, fy))
         cx, cy, ct = x1, y1, ts + d / speed
     keys = []
     n = int(dur * 12) + 1
@@ -211,13 +224,15 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
     for i in range(n):
         t = i / 12.0
         px, py, z, rock, moving = x, y, 0.0, 0.0, False
-        for (a, b_, x0, y0, x1, y1) in plan:
+        for (a, b_, x0, y0, x1, y1, fy) in plan:
             if t >= b_:
                 px, py = x1, y1
+                if fy is not None:
+                    yw = fy
             elif t >= a:
                 u = (t - a) / max(1e-6, b_ - a)
                 px, py = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
-                yw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
+                yw = fy if fy is not None else math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
                 z = 0.18 * abs(math.sin((t - a) * 14))
                 rock = 8 * math.sin((t - a) * 14)
                 moving = True
@@ -251,7 +266,7 @@ def add_turkeys(S, b, at, actors):
             vis.append([show, True])
         if "hide" in tk:
             vis.append([at(tk["hide"]), False])
-        legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
+        legs = [(at(w[0]), w[1], w[2]) + tuple(w[3:4]) for w in tk.get("walk", [])]
         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
                             speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0))
         if tk.get("trail") in actors:                # glued to an actor's path (e.g. the person who poofed)
@@ -262,8 +277,9 @@ def add_turkeys(S, b, at, actors):
         # bob for fliers), "scale_keys" [["w9", 1], ["w11", 0.2]] (shrink / grow, x the base scale)
         zk = [(at(w), v) for w, v in tk.get("z_keys", [])]
         sk = [(at(w), v) for w, v in tk.get("scale_keys", [])]
+        pk = [(at(w), v) for w, v in tk.get("pitch_keys", [])]   # [["w2", 12]]: lean back / look up (+), dip (-)
         hov = tk.get("hover", 0.0)
-        if zk or sk or hov:
+        if zk or sk or hov or pk:
             def _lerp(ks, t, dflt):
                 if not ks:
                     return dflt
@@ -276,9 +292,15 @@ def add_turkeys(S, b, at, actors):
                         return va + (vb - va) * u
                 return ks[-1][1]
             base = tk.get("scale", 1.0)
-            keys = [(t, x_, y_, yw, (_lerp(zk, t, z) if zk else z) + hov * math.sin(t * 2 * math.pi * 1.4), pt,
-                     base * _lerp(sk, t, 1.0))
+            keys = [(t, x_, y_, yw, (_lerp(zk, t, z) if zk else z) + hov * math.sin(t * 2 * math.pi * 1.4),
+                     pt + _lerp(pk, t, 0.0), base * _lerp(sk, t, 1.0))
                     for (t, x_, y_, yw, z, pt) in keys]
+        if tk.get("tremble"):                        # "tremble": 0.08 (studs), "tremble_at": "w3", "tremble_end"
+            tr0 = at(tk["tremble_at"]) if "tremble_at" in tk else 0.0
+            tr1 = at(tk["tremble_end"]) if "tremble_end" in tk else 1e9
+            amp = tk["tremble"] * tk.get("scale", 1.0)
+            keys = [(k_[0], k_[1] + ((amp if j % 2 else -amp) if tr0 <= k_[0] <= tr1 else 0.0)) + tuple(k_[2:])
+                    for j, k_ in enumerate(keys)]
         S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
                             vis=vis, style=tk.get("style", "turkey")))
         out[tk["id"]] = (x, y)
@@ -287,7 +309,7 @@ def add_turkeys(S, b, at, actors):
 
 # ------------------------------------------------------------------ follower crowds
 
-def add_followers(S, b, at, actors, cast, seed):
+def add_followers(S, b, at, actors, cast, seed, extras=None):
     """beat["followers"]: [{"leader": "jax", "n": 30, "cols": 5, "gap": 2.0, "row": 2.2, "back": 3.0,
     "leave": "w12", "gait": "walk", "avatars": [...]}] -> extras in a block BEHIND the leader that walk where he
     walks (same start/end, each a beat later), stand idle when he stands, and with "leave" turn around one by one
@@ -305,7 +327,7 @@ def add_followers(S, b, at, actors, cast, seed):
         n, cols = fd.get("n", 20), fd.get("cols", 5)
         gap, row, back = fd.get("gap", 2.0), fd.get("row", 2.3), fd.get("back", 3.2)
         rng = random.Random(seed * 31 + k)
-        pool = fd.get("avatars") or [a for a in crowd.EXTRAS if a not in set(cast.values())]
+        pool = fd.get("avatars") or [a for a in (extras or crowd.EXTRAS) if a not in set(cast.values())]
         leave = at(fd["leave"]) if "leave" in fd else None
         for i in range(n):
             r, c = i // cols, i % cols
@@ -432,6 +454,124 @@ def sink_to(a, t, depth, dur=0.35):
         girth_to(a, t, depth / GIRTH_AT, dur)            # heavier = bigger belly (and back when lifted)
 
 
+# ------------------------------------------------------------------ ice (never_be_late, 2026-12-16)
+# Statue poses for people frozen solid: full-body channel dicts (legs too). "z" = height of the feet off the floor.
+STATUE = {
+    "stand": {},
+    "run": {"torso.pitch": 12, "lleg.swing": -32, "rleg.swing": 38, "larm.swing": 42, "rarm.swing": -38,
+            "head.nod": -6},
+    "run_l": {"torso.pitch": 12, "lleg.swing": 38, "rleg.swing": -32, "larm.swing": -38, "rarm.swing": 42,
+              "head.nod": -6},
+    "leap": {"torso.pitch": 14, "lleg.swing": -42, "rleg.swing": 64, "larm.swing": 125, "rarm.swing": -48,
+             "head.nod": -10, "z": 2.0},
+    "walk": {"lleg.swing": -18, "rleg.swing": 18, "larm.swing": 16, "rarm.swing": -16},
+    "reach": {"rarm.swing": 90, "rarm.twist": 4, "larm.swing": -14, "torso.pitch": 10, "rleg.swing": 20,
+              "lleg.swing": -14, "head.nod": -6},
+    "coat": {"arms.raise": (82, 82), "arms.swing": (6, 6), "head.tilt": 6},
+    "sneeze": {"head.nod": -24, "torso.pitch": -9, "arms.swing": (118, 118), "arms.twist": (34, 34)},
+    "scared": {"arms.swing": (175, 175), "arms.raise": (10, 10), "head.nod": -4, "torso.pitch": -6},
+    "cover": {"arms.swing": (100, 92), "arms.twist": (60, 55), "head.tilt": 22, "head.nod": 10, "torso.pitch": 8},
+    "wave": {"rarm.raise": -25, "rarm.swing": 162, "head.tilt": 10},
+    "point": {"rarm.swing": 96, "rarm.twist": -40, "torso.twist": -6, "torso.roll": 4, "head.tilt": 8},
+    "hold": {"arms.swing": (78, 78), "arms.twist": (12, 12)},
+    "cheer": {"arms.swing": (168, 168), "arms.raise": (-45, -45), "torso.pitch": -5, "head.nod": -10},
+    "trip": {"torso.pitch": 30, "arms.swing": (112, 98), "lleg.swing": -44, "rleg.swing": 18, "head.nod": -14},
+    "shrug": {"arms.raise": (43.6, 43.6), "arms.swing": (-1.3, -1.3), "arms.twist": (-26.9, -26.9),
+              "head.tilt": 14},
+    "think": {"rarm.swing": 118, "rarm.twist": 42, "head.tilt": 12, "head.turn": 8},
+    "yawn": {"arms.swing": (168, 168), "arms.raise": (-30, -30), "head.nod": -18, "torso.pitch": -6},
+    "watch": {"larm.swing": 82, "larm.twist": 62, "head.nod": 16, "head.turn": -10},
+    "phone": {"rarm.swing": 118, "rarm.twist": 28, "head.nod": 10},
+    "hands_hips": {"arms.raise": (26.2, 26.2), "arms.swing": (-5.3, -5.3), "arms.twist": (22.7, 22.7),
+                   "torso.roll": 4, "head.tilt": 6},
+}
+
+
+def ice_to(a, t, val, dur=0.25):
+    if not hasattr(a, "ice_keys"):
+        a.ice_keys = [(0.0, 0.0, 0.0)]
+    a.ice_keys.append((t, max(0.0, min(1.0, val)), dur))
+
+
+def _feet(a, t):
+    w = a.world(t)
+    return w["loc"]
+
+
+def freeze_now(S, a, t, dur=0.2, quiet=False):
+    """Frozen solid at t: the body holds exactly the pose it had (mid-stride, mid-air), ice spreads over `dur`."""
+    a.freeze.append([t, 1e9])
+    ice_to(a, t, 1.0, dur)
+    x, y, z = _feet(a, t)
+    S.effect(t, "frost", pos=(x, y, z), h=5.0)
+    S.effect(t + 0.03, "sparkle", pos=(x, y, z + 3.2), n=3, area=1.4)
+    if not quiet:
+        S.effect(t, "sfx", name="ice_freeze", gain=0.85)
+
+
+def thaw_now(S, a, t, relax=True, quiet=False):
+    """The ice bursts off at t; the person carries on from the frozen pose (relaxes to standing by default)."""
+    for w in a.freeze:
+        if w[0] <= t < w[1]:
+            w[1] = t
+            for c, ch in a.ch.items():             # hold the frozen targets through the window: no jump at t
+                if not ch.keys:
+                    continue
+                v0 = ch.sample(w[0])
+                ch.keys = [k for k in ch.keys if not (w[0] - 1e-6 < k[0] < t + 1e-6)]
+                ch.key(w[0], v0)
+                ch.key(t, v0)
+    ice_to(a, t, 0.0, 0.1)
+    x, y, z = _feet(a, max(0.0, t - 0.01))
+    S.effect(t, "shatter", pos=(x, y, 0.0), h=5.0)
+    S.effect(t + 0.02, "sparkle", pos=(x, y, 3.5), n=2, area=1.2)
+    if not quiet:
+        S.effect(t, "sfx", name="ice_shatter", gain=0.9)
+    if relax:
+        rest = {c: 0.0 for c in ("torso.pitch", "torso.roll", "torso.twist", "lleg.swing", "rleg.swing",
+                                 "lleg.raise", "rleg.raise", "root.z")}
+        a.move(t + 0.04, 0.22, rest, ease="out")
+        A.pose(a, t + 0.06, "neutral")
+
+
+def statue(a, t, pose="stand", face=None):
+    """Already frozen solid at t (a statue in a pose): hard keys, no spring travel, ice 1."""
+    p = dict(STATUE[pose] if isinstance(pose, str) else pose)
+    z = p.pop("z", 0.0)
+    full = {c: 0.0 for c in anim.ALL if not c.startswith("root.")}
+    full.update(anim._expand(p))
+    for c, v in full.items():
+        a.ch[c].key(t, v)
+    a.ch["root.z"].key(t, z)
+    if face:
+        a.face(t, face)
+    a.freeze.append([t, 1e9])
+    if not hasattr(a, "ice_keys"):
+        a.ice_keys = [(0.0, 1.0 if t <= 0.01 else 0.0, 0.0)]
+    if t > 0.01:
+        ice_to(a, t, 1.0, 0.0)
+
+
+def _raise_layer(a, h):
+    """Constant height off the floor (a balcony, a ledge): no bob, unlike flying."""
+    @a.layer
+    def fn(actor, t):
+        return {"root.z": h}
+
+
+STAIRS = {"clock_stairs": dict(x0=-14.0, x1=14.0, rise=0.5, z1=14.0, y=(-3.4, 3.4))}
+
+
+def _stairs_layer(a, st):
+    """Feet follow the staircase of the set: z = rise * (x - x0), clamped (clock_stairs)."""
+    @a.layer
+    def fn(actor, t):
+        x, y = actor._raw("root.x", t), actor._raw("root.y", t)
+        if not (st["y"][0] <= y <= st["y"][1]):
+            return {}
+        return {"root.z": max(0.0, min(st["z1"], st["rise"] * (x - st["x0"])))}
+
+
 def hold_item(a, item, t0, t1):
     if not hasattr(a, "held"):
         a.held = []
@@ -447,6 +587,50 @@ def _depth_at(a, t):
 
 
 # ------------------------------------------------------------------ build one beat
+
+STATUE_POSES = ("run", "run_l", "walk", "coat", "scared", "phone", "wave", "watch", "stand", "point", "cover")
+
+
+def add_statues(S, b, at, plan, cast, i):
+    """beat["statues"]: [[x, y, yaw(, "pose"(, "face"(, "avatar")))], ...] = townsfolk frozen solid as ice statues
+    (background extras: never the story's cast; pose and face are picked if left out). beat["statues_thaw"]: "w5"
+    or {"at": "w5", "step": 0.07, "from": [x, y]} = they all burst free from that word, one after another, the
+    nearest to "from" first, and cheer / look around."""
+    import random
+    sp_list = b.get("statues") or []
+    if not sp_list:
+        return []
+    rng = random.Random(97 + i)
+    pool = [a for a in (plan.p.get("extras") or crowd.EXTRAS) if a not in set(cast.values())] or crowd.EXTRAS
+    pool = pool[:]
+    rng.shuffle(pool)
+    out = []
+    for k, sp in enumerate(sp_list):
+        x, y = sp[0], sp[1]
+        yaw = sp[2] if len(sp) > 2 else 0.0
+        pose = sp[3] if len(sp) > 3 and sp[3] else rng.choice(STATUE_POSES)
+        face = sp[4] if len(sp) > 4 and sp[4] else rng.choice(("shock", "worried", "neutral", "sus"))
+        av = sp[5] if len(sp) > 5 and sp[5] else pool[k % len(pool)]
+        a = S.actor(crowd._name(S), avatar=av, x=x, y=y, yaw=yaw)
+        a.extra = True
+        statue(a, 0.0, pose, face=face)
+        out.append(a)
+    th = b.get("statues_thaw")
+    if th is not None:
+        th = th if isinstance(th, dict) else {"at": th}
+        t0, step = at(th["at"]), th.get("step", 0.07)
+        fx, fy = th.get("from", [0.0, 0.0])
+        order = sorted(out, key=lambda q: math.hypot(q.value("root.x", 0) - fx, q.value("root.y", 0) - fy))
+        for k, a in enumerate(order):
+            t = t0 + k * step + rng.uniform(0, 0.03)
+            if t > S.duration - 0.15:
+                break
+            thaw_now(S, a, t, quiet=(k % 3 != 0))
+            a.face(t + 0.05, rng.choice(("happy", "grin", "shock")))
+            if rng.random() < 0.6:
+                A.pose(a, t + 0.3, rng.choice(("both_arms_up", "neutral")))
+    return out
+
 
 def build_beat(plan, i):
     global BELLY
@@ -478,8 +662,19 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, h in (b.get("raised") or {}).items():     # "raised": {"tock": 12} = stands that high (balcony, ledge)
+        if name in actors:
+            _raise_layer(actors[name], float(h))
+    if b.get("set") in STAIRS:                          # everyone's feet follow the set's staircase
+        for a_ in actors.values():
+            _stairs_layer(a_, STAIRS[b["set"]])
+    for name, ps in (b.get("frozen") or {}).items():    # "frozen": {"kid1": "run", "gus": ["reach", "shock"]}
+        if name in actors:                              #   = already frozen solid in that pose (and face)
+            ps = ps if isinstance(ps, list) else [ps]
+            statue(actors[name], 0.0, ps[0], face=ps[1] if len(ps) > 1 else None)
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
+    add_statues(S, b, at, plan, cast, i)
     busy, falls, walkers, reactions = set(), [], [], []
     for d in b.get("do", []):
         verb = d["do"]
@@ -555,6 +750,17 @@ def build_beat(plan, i):
             W.turn(a, t, d.get("yaw", 0.0), scene=S)
         elif verb == "alive":
             SI.hold(a, t, at(d["until"]) if "until" in d else dur, kind="alive")
+        elif verb == "tremble":                      # {"until": "w9", "amp": 1.0}: shaking with fear (knees + body)
+            _t_end = at(d["until"]) if "until" in d else dur
+            _amp = d.get("amp", 1.0)
+
+            def _tremble(actor, tt, s=t, e=_t_end, k=_amp):
+                if tt < s or tt > e:
+                    return {}
+                q = math.sin(2 * math.pi * 11.0 * (tt - s))
+                return {"root.x": 0.06 * k * q, "lleg.swing": 5 * k * q, "rleg.swing": -5 * k * q,
+                        "torso.pitch": 1.5 * k * q, "head.nod": 2 * k * q}
+            a.layer(_tremble)
         elif verb == "turkey":                       # the person poofs into turkey `id` (its show time = t)
             a.show(t, False)
             S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=4, area=1.2)
@@ -588,11 +794,21 @@ def build_beat(plan, i):
         elif verb == "hold":                         # {"item": any propinfo.HAND item, "until", "arm": "down"}
             t_end = at(d["until"]) if "until" in d else dur
             item = d.get("item", "phone")
-            hold_item(a, item, t, t_end)
             if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
-                A.pose(a, t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))
+                up = {"rarm.swing": 88, "rarm.raise": -4}
+                if t <= at(0.0) + 0.01:              # held from the beat's start: up from the first frame
+                    for c, v in up.items():
+                        a.ch[c].key(0.0, v)
+                        a.ch[c].key(t, v)
+                    if d.get("face"):
+                        a.face(0.0, d["face"])
+                    hold_item(a, item, 0.0, t_end)
+                else:                                # the item shows once the arm is up (no sweep from the floor)
+                    hold_item(a, item, A.pose(a, t, up, face=d.get("face")), t_end)
                 if t_end < dur - 0.2:
                     A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})
+            else:
+                hold_item(a, item, t, t_end)
         elif verb == "selfie":                       # arm up, flash, click, sinks a notch
             A.pose(a, t - 0.25, {"rarm.swing": 150, "rarm.raise": -12, "head.nod": -12, "larm.swing": 0},
                    face=d.get("face", "smug"))
@@ -631,13 +847,14 @@ def build_beat(plan, i):
             reactions.append((t, a))
         elif verb == "stand":
             SI.stand_up(a, t, face=d.get("face"))
-        elif verb in ("lie", "sleep"):              # {"x", "y", "z" (bed top 2.5), "yaw"} or {"on": "bed"}
+        elif verb in ("lie", "sleep"):              # {"x", "y", "z" (bed top 2.5), "yaw", "dur"} or {"on": "bed"}
             if d.get("on") == "bed":
                 lx, ly, lz, lyaw = -8.6, -3.6, 2.6, 0.0
             else:
                 lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                 lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
-            done = U.lie(a, t, lx, ly, lz, lyaw, face="sleep" if verb == "sleep" else d.get("face"))
+            done = U.lie(a, t, lx, ly, lz, lyaw, dur=d.get("dur", 0.45),    # "dur": 0 at 0 = already lying
+                         face="sleep" if verb == "sleep" else d.get("face"))
             if verb == "sleep":
                 U.sleep_layer(a, done, dur)
         elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
@@ -755,6 +972,22 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="ui_pop", gain=0.5)
         elif verb == "show":
             a.visible = [(0.0, False), (t, True)]
+        elif verb == "freeze":                       # frozen solid in whatever pose they are in at t (never_be_late)
+            freeze_now(S, a, t, d.get("dur", 0.2), quiet=d.get("quiet", False))
+            reactions.append((t, a))
+        elif verb == "thaw":                         # the ice bursts off; "relax": false keeps the frozen pose
+            thaw_now(S, a, t, relax=d.get("relax", True), quiet=d.get("quiet", False))
+            if d.get("face"):
+                a.face(t + 0.05, d["face"])
+            reactions.append((t, a))
+        elif verb == "statue":                       # {"pose": STATUE name or dict, "face", "burst": true}: frozen
+            statue(a, t, d.get("pose", "stand"), face=d.get("face"))     # from t (burst: frost + freezing sound)
+            if d.get("burst"):
+                x_, y_, z_ = _feet(a, t)
+                S.effect(t, "frost", pos=(x_, y_, z_), h=5.0)
+                S.effect(t + 0.03, "sparkle", pos=(x_, y_, z_ + 3.2), n=3, area=1.4)
+                S.effect(t, "sfx", name="ice_freeze", gain=0.85)
+                reactions.append((t, a))
         else:
             raise ValueError("unknown verb %r in beat %d" % (verb, i))
     for d in b.get("do", []):
@@ -784,7 +1017,7 @@ def build_beat(plan, i):
         if tr < nxt - 0.3 and tr < dur - 0.4:
             A.pose(actors[d["who"]], tr, "neutral")
     add_turkeys(S, b, at, actors)
-    add_followers(S, b, at, actors, cast, i)
+    add_followers(S, b, at, actors, cast, i, extras=plan.p.get("extras"))
     for (na, nb, c0, c1) in b.get("contacts", []):  # intended touching: [["kai", "red", "w8", "w12"]] (holding hands)
         _contact(S, actors[na], actors[nb], at(c0), at(c1) if c1 != "end" else dur)
     for fr in b.get("frames", []):                   # invisible framing box for "prop:<name>" shots (aerials):
@@ -812,7 +1045,8 @@ def build_beat(plan, i):
             said = any(w and re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
                       yaw=pr.get("yaw", 0), scale=pr.get("scale", 1.0),
-                      size=tuple(v * pr.get("scale", 1.0) for v in propinfo.size(pr["prop"])))
+                      size=tuple(v * pr.get("scale", 1.0) for v in propinfo.size(pr["prop"])),
+                      zb=propinfo.base(pr["prop"]) * pr.get("scale", 1.0))   # bottom below the origin (hanging bell)
             if pr.get("path"):          # moving prop: [[t, x, y, yaw(, z, pitch, scale)], ...], t = seconds or "wN"
                 lp["path"] = [tuple([at(k[0]) if isinstance(k[0], str) else at(k[0])] + [float(v) for v in k[1:]])
                               for k in pr["path"]]
@@ -839,14 +1073,19 @@ def build_beat(plan, i):
         ys = [a.value("root.y", 0) for a in actors.values()] or [0]
         ko = (min(xs) - 8, min(ys) - 4, max(xs) + 8, max(ys) + 4)
         avoid = tuple(set(cast.values()))           # extras never look like a story character
+        pool = plan.p.get("extras")                 # plan-wide list of background people (default: townsfolk)
         if life[0]:
-            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid)
+            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid, avatars=pool)
         if life[1]:
-            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
+            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid, avatars=pool)
     if b.get("bus") is not None:
-        bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
+        bus_pass(S, at(b["bus"]), y=b.get("bus_y", -9.5), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
+    for fx in b.get("fx", []):                       # {"kind": "sparkle"|"dust"|"impact"|"flash", "at": "w5",
+        kw = {k: (tuple(v) if isinstance(v, list) else v)   #  "pos": [x, y, z], + the effect's own keys (n, area,
+              for k, v in fx.items() if k not in ("kind", "at")}   #  spread, radius, style, color, peak...)}
+        S.effect(at(fx.get("at", 0.0)), fx["kind"], **kw)
     # shots
     group = list(actors.values())
     if b.get("shots"):
@@ -867,7 +1106,8 @@ def build_beat(plan, i):
                         pn = n[5:].lower()
                         for pr in S.props:
                             if pn in ((pr.get("name") or "").lower(), (pr.get("prop") or "").lower()):
-                                return dict(pos=pr["pos"], size=pr["size"], yaw=pr.get("yaw", 0))
+                                x_, y_, z_ = pr["pos"]
+                                return dict(pos=(x_, y_, z_ + pr.get("zb", 0.0)), size=pr["size"], yaw=pr.get("yaw", 0))
                         raise ValueError("beat %d: shot on unknown prop %r" % (i, n))
                     return actors[n]
                 subj = [_res(n) for n in on] if isinstance(on, list) else (_res(on) if on else group)
@@ -881,7 +1121,7 @@ def build_beat(plan, i):
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
-                           world_az=sh.get("world_az", False))
+                           world_az=sh.get("world_az", False), follow_z=sh.get("follow_z"))
                 if not others or not _blocked(S, t, others):
                     break
                 S.cuts.pop()
@@ -889,11 +1129,14 @@ def build_beat(plan, i):
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
-                           follow=sh.get("follow", False), world_az=sh.get("world_az", False))
+                           follow=sh.get("follow", False), world_az=sh.get("world_az", False),
+                           follow_z=sh.get("follow_z"))
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
+            if "shake" in sh:                        # "shake": ["w2", "w6"] (the ground shaking, stomps)
+                C.shake(c, at(sh["shake"][0]), at(sh["shake"][1]), amp=sh.get("shake_amp"))
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
     return S

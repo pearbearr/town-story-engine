@@ -1,0 +1,19 @@
+{
+  "name": "groom",
+  "role": "the groom, frozen at the altar for twelve years",
+  "height": 1.1,
+  "body_colors": {
+    "head": "#D9A27A",
+    "torso": "#D9A27A",
+    "left_arm": "#D9A27A",
+    "right_arm": "#D9A27A",
+    "left_leg": "#D9A27A",
+    "right_leg": "#D9A27A"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    63690008
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/groom_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/groom_pants.png"
+}

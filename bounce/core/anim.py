@@ -133,6 +133,14 @@ class Actor:
         self.face_keys = []     # (t, face name) for expression swaps
         self.events = []        # recorded key moments (see event())
         self.visible = [(0.0, True)]
+        self.freeze = []        # [[t0, t1]]: frozen solid from t0 to t1 (pose, face and drift held as at t0)
+
+    def frozen_t(self, t):
+        """Inside a freeze window every sample of the body is taken at the window's start (never_be_late ice)."""
+        for w in self.freeze:
+            if w[0] <= t < w[1]:
+                return w[0]
+        return t
 
     # -------------------------------------------------- authoring
     def value(self, c, t):
@@ -312,6 +320,8 @@ class Actor:
         return self.ch[c].sample(t - self.lag.get(c.split(".")[0], 0.0))
 
     def sample(self, t):
+        if self.freeze:
+            t = self.frozen_t(t)
         out = {}
         for c in ALL:
             out[c] = self._raw(c, t)
@@ -368,6 +378,8 @@ class Actor:
         self.events.append(data)
 
     def face_at(self, t):
+        if self.freeze:
+            t = self.frozen_t(t)
         cur = None
         for tt, n in self.face_keys:
             if tt <= t:
@@ -676,6 +688,17 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["bug"] = round(g, 4)
+                if getattr(a, "ice_keys", None):                      # frozen in ice 0..1 (plan_story freeze/thaw)
+                    g = 0.0
+                    for (t0, val, dur) in sorted(a.ice_keys):
+                        if t >= t0 + dur:
+                            g = val
+                        elif t > t0:
+                            g = g + (val - g) * (t - t0) / dur
+                            break
+                        else:
+                            break
+                    fr["actors"][a.name]["ice"] = round(g, 4)
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}

@@ -71,6 +71,29 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # monster eggs (weakest monster, 2026-12-15)
+    "egg":          dict(size=(1.6, 1.6, 2.2)),
+    "egg_pink":     dict(size=(1.6, 1.6, 2.2)),
+    "egg_green":    dict(size=(1.6, 1.6, 2.2)),
+    "egg_shell":    dict(size=(2.6, 2.0, 1.1)),
+    # the clock tower (never be late, 2026-12-16). Hands/gears/lever arm/bell pivot at their origin (see proplib).
+    "clock_hand_min": dict(size=(0.4, 1.1, 7.9)),
+    "clock_hand_hr": dict(size=(0.4, 1.9, 5.8)),
+    "gear":         dict(size=(1.5, 4.7, 4.7)),
+    "lever_base":   dict(size=(2.4, 2.0, 1.7)),
+    "lever_arm":    dict(size=(1.4, 1.0, 4.8)),
+    "bell":         dict(size=(6.9, 6.9, 7.4), base=-6.95),      # hangs below its axle: bottom at z -6.95
+    "bell_legs":    dict(size=(6.9, 6.9, 9.8), base=-9.35),
+    "door_school":  dict(size=(3.0, 0.4, 7.6)),
+    "hair_dryer":   dict(size=(0.75, 1.65, 1.5), hand=True),
+    "top_hat":      dict(size=(2.1, 2.1, 1.6), hand=True),
+    "pocket_watch": dict(size=(0.8, 0.2, 1.1), hand=True),
+    "soup_bowl":    dict(size=(1.3, 1.3, 1.6), hand=True),
+    "megaphone":    dict(size=(1.45, 2.2, 1.6), hand=True),
+    "backpack":     dict(size=(1.3, 0.9, 1.8)),
+    "backpack_b":   dict(size=(1.3, 0.9, 1.8)),
+    "backpack_y":   dict(size=(1.3, 0.9, 1.8)),
+    "bell_rope":    dict(size=(0.6, 0.6, 17.2)),                  # hangs from a beam 17 studs above its bottom end
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -121,6 +144,11 @@ def grip(name):
 
 def size(name):
     return PROPS[name]["size"]
+
+
+def base(name):
+    """z of the prop's bottom relative to its origin (0 for most; negative for things that hang, like the bell)."""
+    return PROPS.get(name, {}).get("base", 0.0)
 
 
 def place_on(set_name, on, x=None, y=None):

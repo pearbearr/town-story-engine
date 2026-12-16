@@ -309,10 +309,13 @@
    "words": [
     "stairs",
     "steps",
-    "staircase"
+    "staircase",
+    "step"
    ],
    "need": [
-    "prop:stairs"
+    "prop:stairs",
+    "set:clock_stairs",
+    "set:clock_room"
    ]
   },
   {
@@ -529,7 +532,9 @@
     "hands"
    ],
    "need": [
-    "verb:give"
+    "verb:give",
+    "prop:clock_hand_min",
+    "prop:clock_hand_hr"
    ]
   },
   {
@@ -693,7 +698,8 @@
    "need": [
     "bug:wings",
     "creature:firefly",
-    "creature:queen"
+    "creature:queen",
+    "creature:dragon"
    ]
   },
   {
@@ -816,7 +822,8 @@
     "weddings",
     "wedding",
     "bride",
-    "groom"
+    "groom",
+    "altar"
    ],
    "need": [
     "prop:wedding_arch"
@@ -856,10 +863,13 @@
    "words": [
     "announcements",
     "microphone",
-    "mic"
+    "mic",
+    "announcement"
    ],
    "need": [
-    "prop:microphone"
+    "prop:microphone",
+    "held:megaphone",
+    "prop:megaphone"
    ]
   },
   {
@@ -994,6 +1004,167 @@
     "verb:rock_race",
     "verb:run",
     "prop:finish_ribbon"
+   ]
+  },
+  {
+   "words": [
+    "lizard",
+    "lizards",
+    "lizard's"
+   ],
+   "need": [
+    "creature:lizard"
+   ]
+  },
+  {
+   "words": [
+    "dragon",
+    "dragons",
+    "dragon's"
+   ],
+   "need": [
+    "creature:dragon"
+   ]
+  },
+  {
+   "words": [
+    "horns",
+    "horn",
+    "spikes",
+    "spike"
+   ],
+   "need": [
+    "creature:dragon"
+   ]
+  },
+  {
+   "words": [
+    "fire",
+    "flames",
+    "flame",
+    "spark",
+    "sparks"
+   ],
+   "need": [
+    "creature:fire"
+   ]
+  },
+  {
+   "words": [
+    "freeze",
+    "froze",
+    "frozen",
+    "freezes",
+    "ice",
+    "unfreeze",
+    "statues"
+   ],
+   "need": [
+    "ice"
+   ]
+  },
+  {
+   "words": [
+    "cracked",
+    "crack",
+    "thawed",
+    "thaw",
+    "melted"
+   ],
+   "need": [
+    "thaw"
+   ]
+  },
+  {
+   "words": [
+    "clock",
+    "clocks"
+   ],
+   "need": [
+    "set:clock_square",
+    "set:clock_room",
+    "prop:clock_hand_min",
+    "prop:clock_hand_hr"
+   ]
+  },
+  {
+   "words": [
+    "tower"
+   ],
+   "need": [
+    "set:clock_square",
+    "set:clock_room",
+    "set:clock_stairs"
+   ]
+  },
+  {
+   "words": [
+    "bell",
+    "bells",
+    "dong",
+    "rings",
+    "rang",
+    "ring"
+   ],
+   "need": [
+    "prop:bell",
+    "prop:bell_legs"
+   ]
+  },
+  {
+   "words": [
+    "gears",
+    "gear"
+   ],
+   "need": [
+    "prop:gear"
+   ]
+  },
+  {
+   "words": [
+    "lever"
+   ],
+   "need": [
+    "prop:lever_arm"
+   ]
+  },
+  {
+   "words": [
+    "dryer"
+   ],
+   "need": [
+    "held:hair_dryer",
+    "prop:hair_dryer"
+   ]
+  },
+  {
+   "words": [
+    "soup"
+   ],
+   "need": [
+    "held:soup_bowl",
+    "prop:soup_bowl"
+   ]
+  },
+  {
+   "words": [
+    "hat"
+   ],
+   "need": [
+    "prop:top_hat",
+    "held:top_hat"
+   ]
+  },
+  {
+   "words": [
+    "coat",
+    "racks",
+    "rack"
+   ],
+   "need": [
+    "ice+prop:backpack",
+    "ice+prop:backpack_b",
+    "ice+prop:backpack_y"
    ]
   }
  ]

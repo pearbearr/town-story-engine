@@ -14,10 +14,13 @@ SETTINGS = os.path.join(ROOT, "settings.json")
 KEYS = os.path.join(ROOT, "keys.env")
 
 DEFAULTS = {
-    "voice": {"provider": "edge", "speed": 1.1,
-              "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
+    "voice": {"provider": "edge", "speed": 1.1, "edge_pitch": "+0Hz",
+              "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ",
+              "fish_voice": "5355e61fa47849b4bac5a3417837eb58", "fish_model": "s3-pro", "fish_chunk": 450},
     "blender": "",
     "render_jobs": 3,
+    "final_quality": "final",  # "preview" skips ray tracing (no shiny floor reflections) and draws ~4x faster
+    "final_samples": 24,      # EEVEE passes per picture in `final`; 12 draws ~2x faster and looks about the same
 }
 
 

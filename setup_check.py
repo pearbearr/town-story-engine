@@ -148,6 +148,12 @@ def check_voice(kokoro):
         else:
             bad("Voice is set to ElevenLabs but there is no key",
                 "Put ELEVENLABS_API_KEY=... in keys.env, or set \"provider\": \"edge\" in settings.json (free).")
+    elif p == "fish":
+        if settings.key("FISH_API_KEY"):
+            ok("Voice: Fish Audio (key found in keys.env, voice %s)" % cfg.get("fish_voice"))
+        else:
+            bad("Voice is set to Fish Audio but there is no key",
+                "Put FISH_API_KEY=... in keys.env, or set \"provider\": \"edge\" in settings.json (free).")
     elif p == "kokoro":
         kokoro = True
     else:

@@ -1,0 +1,19 @@
+{
+  "name": "tf03",
+  "role": "townsfolk kid (background extra)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#FFDBAC",
+    "torso": "#FFDBAC",
+    "left_arm": "#FFDBAC",
+    "right_arm": "#FFDBAC",
+    "left_leg": "#FFDBAC",
+    "right_leg": "#FFDBAC"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    6794704014
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf03_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf03_pants.png"
+}

@@ -109,7 +109,30 @@ cam.rotation_mode = "QUATERNION"
 
 # ------------------------------------------------------------------ set
 SET = bsets.build(SET_NAME, scene, LOOK)
+
+
+def _sign_yaw(p):
+    """Floating signs turn to the camera: the mean direction from the sign to the camera over the frames that show
+    it (a sign that always faced +y read squashed, or showed only its back, from side cameras)."""
+    if p.get("kind") != "sign" or "yaw" in p:
+        return
+    sx = sy = 0.0
+    for fi, fr in enumerate(frames):
+        t, on = fi / data["fps"], False
+        for tt, v in p.get("vis", [[0.0, True]]):
+            if tt <= t + 1e-9:
+                on = v
+        if on:
+            cx, cy = fr["cam"]["pos"][0] - p["pos"][0], fr["cam"]["pos"][1] - p["pos"][1]
+            n = math.hypot(cx, cy)
+            if n > 1e-6:
+                sx, sy = sx + cx / n, sy + cy / n
+    if sx or sy:
+        p["yaw"] = math.degrees(math.atan2(-sx, sy))
+
+
 for p in data.get("props", []):
+    _sign_yaw(p)
     bsets.prop(p, data["fps"])
 bsets.finish(LOOK)
 
@@ -182,6 +205,115 @@ for aname, rig in rigs.items():
         shell.hide_render = True
         BELLY[aname] = shell
         rig["collection"].objects.link(shell) if shell.name not in rig["collection"].objects else None
+
+# ice kit (baked "ice" 0..1, never_be_late): the body turns pale icy blue and glossy, inside a frosted ice shell
+ICE = {}
+ICE_COLOR = bsets.hexcol("#8fd8ff")
+
+
+def _ice_shell_mat():
+    m = bpy.data.materials.get("ice_shell")
+    if m:
+        return m
+    m = bpy.data.materials.new("ice_shell")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = bsets.hexcol("#bdeaff")
+    b.inputs["Roughness"].default_value = 0.06
+    try:
+        b.inputs["Specular IOR Level"].default_value = 0.9
+    except KeyError:
+        pass
+    b.inputs["Emission Color"].default_value = bsets.hexcol("#c6efff")
+    # frosty rim: more opaque and brighter where the shell turns away from the camera (fresnel-like)
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.45
+    ramp = nt.nodes.new("ShaderNodeMapRange")
+    ramp.inputs["From Min"].default_value = 0.0
+    ramp.inputs["From Max"].default_value = 1.0
+    ramp.inputs["To Min"].default_value = 0.22
+    ramp.inputs["To Max"].default_value = 0.85
+    nt.links.new(lw.outputs["Facing"], ramp.inputs["Value"])
+    nt.links.new(ramp.outputs["Result"], b.inputs["Alpha"])
+    em = nt.nodes.new("ShaderNodeMath")
+    em.operation = "MULTIPLY"
+    em.inputs[1].default_value = 0.7
+    nt.links.new(lw.outputs["Facing"], em.inputs[0])
+    nt.links.new(em.outputs[0], b.inputs["Emission Strength"])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    m.use_backface_culling = True
+    m["no_haze"] = True
+    return m
+
+
+def _ice_kit(aname, rig):
+    """Per material: a mix toward ice blue in front of Base Color (factor set per frame) and a glossier surface;
+    per mesh: a slightly bigger copy wearing the frosted shell material, shown while frozen."""
+    mixes, roughs, shells = [], [], []
+    seen = set()
+    shell_m = _ice_shell_mat()
+    for ob in list(rig["collection"].objects):
+        if ob.type != "MESH" or ob.name.endswith("_belly"):
+            continue
+        for slot in ob.material_slots:
+            m = slot.material
+            if not m or m.name in seen or not m.use_nodes:
+                continue
+            seen.add(m.name)
+            nt = m.node_tree
+            b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if b is None:
+                continue
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            mix.inputs[0].default_value = 0.0
+            src = b.inputs["Base Color"]
+            if src.links:
+                nt.links.new(src.links[0].from_socket, mix.inputs[6])
+            else:
+                mix.inputs[6].default_value = src.default_value
+            mix.inputs[7].default_value = ICE_COLOR
+            nt.links.new(mix.outputs[2], src)
+            mixes.append(mix)
+            roughs.append((b, b.inputs["Roughness"].default_value))
+        sh = bpy.data.objects.new(ob.name + "_ice", ob.data)
+        scene.collection.objects.link(sh)
+        rig["collection"].objects.link(sh) if sh.name not in rig["collection"].objects else None
+        sh.parent = ob.parent
+        sh.matrix_parent_inverse = ob.matrix_parent_inverse.copy()
+        sh.location = ob.location
+        sh.rotation_mode = ob.rotation_mode
+        sh.rotation_euler = ob.rotation_euler
+        sh.rotation_quaternion = ob.rotation_quaternion
+        for k in range(len(sh.material_slots)):
+            sh.material_slots[k].link = "OBJECT"
+            sh.material_slots[k].material = shell_m
+        sh.visible_shadow = False
+        sh.hide_render = True
+        shells.append((sh, tuple(ob.scale)))
+    ICE[aname] = dict(mixes=mixes, roughs=roughs, shells=shells)
+
+
+def _ice_update(name, st, vis):
+    k = ICE[name]
+    g = max(0.0, min(1.0, st.get("ice", 0.0)))
+    for mix in k["mixes"]:
+        mix.inputs[0].default_value = 0.64 * g
+    for b, r0 in k["roughs"]:
+        b.inputs["Roughness"].default_value = r0 + (0.22 - r0) * g
+    grow = 1.0 + 0.10 * g
+    for sh, sc in k["shells"]:
+        sh.hide_render = (not vis) or g < 0.03
+        sh.scale = (sc[0] * grow, sc[1] * grow, sc[2] * grow)
+
+
+for aname, rig in rigs.items():
+    if any(fr["actors"].get(aname, {}).get("ice", 0) > 0 for fr in frames):
+        _ice_kit(aname, rig)
 
 # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
 BUGS = {}
@@ -373,8 +505,29 @@ def _make_hole(aname):
     HOLES[aname] = (root, objs)
 
 
+def _sunk_frames(frames, fps, min_s=0.4):
+    """{(actor, scene frame)} where the actor really stands below the floor: root z under -0.08 for at least
+    `min_s` seconds in a row. Quick dips (running strides with straight legs, a jump's crouch, a landing sink)
+    never open a pit; sinking into the floor (sink/pop verbs) does, from its first frame."""
+    need = max(3, int(round(min_s * fps)))
+    out = set()
+    names = {n for fr in frames for n in fr["actors"]}
+    for n in names:
+        run = []
+        for fi, fr in enumerate(frames + [{"actors": {}}]):
+            st = fr["actors"].get(n)
+            if st and st["loc"][2] < -0.08:
+                run.append(fi + 1)
+                continue
+            if len(run) >= need:
+                out.update((n, f) for f in run)
+            run = []
+    return out
+
+
+SUNK = _sunk_frames(frames, data["fps"])
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    if any(n == aname for (n, _f) in SUNK):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -581,7 +734,7 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08
+            show = vis and depth > 0.08 and (name, scn.frame_current) in SUNK
             for o in objs:
                 o.hide_render = not show
             if show:
@@ -590,6 +743,8 @@ def _apply_frame(scn, *_):
                 root.scale = (rad, rad, 1.0)
         if name in BUGS:
             _bug_update(name, st, vis, t_now)
+        if name in ICE:
+            _ice_update(name, st, vis)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03
@@ -609,7 +764,7 @@ HOLE_Z = {}                         # (actor, frame) -> floor height under that 
 for _fi, _fr in enumerate(frames):
     for _n in HOLES:
         _st = _fr["actors"].get(_n)
-        if _st and _st["loc"][2] < -0.08:
+        if _st and (_n, _fi + 1) in SUNK:
             HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
 bpy.app.handlers.frame_change_pre.append(_apply_frame)
 

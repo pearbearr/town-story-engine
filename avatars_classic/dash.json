@@ -1,0 +1,20 @@
+{
+  "name": "dash",
+  "role": "Dash, the pizza delivery guy (frozen on the porch)",
+  "height": 1.1,
+  "body_colors": {
+    "head": "#C68E63",
+    "torso": "#C68E63",
+    "left_arm": "#C68E63",
+    "right_arm": "#C68E63",
+    "left_leg": "#C68E63",
+    "right_leg": "#C68E63"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    15280099803,
+    95848089772705
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/dash_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/dash_pants.png"
+}

@@ -74,12 +74,18 @@ def make_voice(d):
     return True
 
 
+def has_voice(d):
+    """Is there a real voice at audio/vo_raw.* yet? An empty file left behind by a voice that failed doesn't count."""
+    sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+    import make_voice as MV
+    return MV.voice_file(d) is not None
+
+
 def cmd_voice(a):
     d = clip_dir(a.name)
     if not os.path.exists(os.path.join(d, "script.txt")):
         sys.exit("no script.txt in %s yet: run  python make_video.py new %s --script your_script.txt" % (d, a.name))
-    have = glob.glob(os.path.join(d, "audio", "vo_raw.*"))
-    if not have or a.redo:
+    if a.redo or not has_voice(d):
         make_voice(d)
     subprocess.run([sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"),
                     str(a.target)], check=True)
@@ -93,7 +99,7 @@ def cmd_dub(a):
     c = json.load(open(cfg[0], encoding="utf8"))
     open(os.path.join(d, "script.txt"), "w", encoding="utf8").write(" ".join(c["beats"]))
     os.makedirs(os.path.join(d, "audio"), exist_ok=True)
-    if not glob.glob(os.path.join(d, "audio", "vo_raw.*")):
+    if not has_voice(d):
         make_voice(d)   # tip: pick a voice that speaks the language in settings.json first
     subprocess.run([sys.executable, os.path.join(B, "tools", "dub.py"), d], check=True)
 
@@ -187,6 +193,18 @@ def cmd_check(a):
     print("\n%d problem(s)" % bad)
 
 
+def _final_samples():
+    """EEVEE passes per picture for the full-size video (settings.json "final_samples", default 24)."""
+    import settings
+    return str(settings.load().get("final_samples", 24))
+
+
+def _final_quality():
+    """Renderer quality for the full-size video (settings.json "final_quality": final | preview)."""
+    import settings
+    return str(settings.load().get("final_quality", "final"))
+
+
 def _render(a, extra):
     d = clip_dir(a.name)
     subprocess.run([sys.executable, os.path.join(B, "tools", "story_render.py"), d] + extra, check=True)
@@ -208,7 +226,7 @@ def cmd_demo(a):
     cmd_check(a)
     print("3/3 drawing the video (about 1-5 minutes)...")
     if a.final:
-        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        _render(a, ["--res", "1080x1920", "--samples", _final_samples(), "--quality", _final_quality(), "--jobs", a.jobs])
     else:
         _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
     print()
@@ -260,7 +278,7 @@ def main():
         _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
         subprocess.run([sys.executable, os.path.join(B, "tools", "frame_qc.py"), clip_dir(a.name)])
     elif a.cmd == "final":
-        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        _render(a, ["--res", "1080x1920", "--samples", _final_samples(), "--quality", _final_quality(), "--jobs", a.jobs])
     elif a.cmd == "dub":
         cmd_dub(a)
     elif a.cmd == "post":

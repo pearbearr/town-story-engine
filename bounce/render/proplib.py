@@ -606,12 +606,251 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ monster eggs (weakest monster, 2026-12-15)
+
+def _egg(k, shell, spot, n=14, seed=5):
+    """A big speckled monster egg, about 2.2 studs tall (scale it for giant eggs)."""
+    k.sphere(1.0, (0, 0, 1.1), shell, scale=(0.8, 0.8, 1.1), rough=0.45)
+    rnd = random.Random(seed)
+    for i in range(n):                                    # speckles spread over the shell (not on the bottom)
+        th = math.acos(1 - 1.6 * (i + 0.5) / n)
+        ph = math.pi * (1 + 5 ** 0.5) * i + rnd.uniform(-0.3, 0.3)
+        x, y, z = math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)
+        r = rnd.uniform(0.11, 0.2)
+        k.sphere(r, (0.79 * x, 0.79 * y, 1.1 + 1.09 * z), spot, scale=(1, 1, 0.6), rough=0.5)
+
+
+def egg(k):
+    _egg(k, "#fff4d6", "#2dd4bf")
+
+
+def egg_pink(k):
+    _egg(k, "#ffd6ea", "#a855f7", seed=8)
+
+
+def egg_green(k):
+    _egg(k, "#e9f7d4", "#16a34a", seed=11)
+
+
+def egg_shell(k):
+    """What is left after the hatch: the bottom cup with a jagged rim, and two pieces on the ground."""
+    shell, spot = "#fff4d6", "#2dd4bf"
+    k.cyl(0.55, 0.25, (0, 0, 0.13), shell, r2=0.78, rough=0.45)
+    k.cyl(0.78, 0.55, (0, 0, 0.5), shell, r2=0.86, rough=0.45)
+    for i in range(10):                                   # zigzag teeth around the broken rim
+        a = 2 * math.pi * i / 10
+        h = 0.32 if i % 2 else 0.22
+        k.box((0.36, 0.08, h), (0.8 * math.cos(a), 0.8 * math.sin(a), 0.78 + h / 2), shell,
+              rot=(0, 0, math.degrees(a) + 90), bevel=0.02)
+    for (x, y, z) in ((0.5, 0.45, 0.45), (-0.55, 0.3, 0.6)):
+        k.sphere(0.12, (0.84 * x / 0.6, 0.84 * y / 0.6, z), spot, scale=(1, 1, 0.6))
+    for (x, y, rz) in ((1.3, 0.6, 30), (-1.2, 0.9, -50)):  # pieces on the ground
+        k.box((0.55, 0.4, 0.08), (x, y, 0.05), shell, rot=(0, 0, rz), bevel=0.02)
+
+
+# ------------------------------------------------------------------ the clock tower (never_be_late, 2026-12-16)
+# Hands and gears are built in the local YZ plane with their axle along x: a path "pitch" spins them and yaw -90
+# turns them to face +y (then pitch = clockwise degrees from 12 o'clock as seen from +y).
+IRON = "#1d1d23"
+BRASS = "#c8962e"
+BRONZE = "#b5802f"
+
+
+def _diamond(k, w, loc, color, thick=0.16):
+    k.box((thick, w, w), loc, color, rot=(45, 0, 0), rough=0.4, bevel=0.03)
+
+
+def clock_hand_min(k):
+    """Minute hand, 6.4 from the pivot to the tip (tail 1.6 behind), ornate iron with a brass cap."""
+    k.box((0.16, 0.32, 5.8), (0, 0, 2.0), IRON, rough=0.4, bevel=0.03)
+    _diamond(k, 1.0, (0, 0, 5.6), IRON)
+    k.torus(0.34, 0.075, (0, 0, 3.0), IRON, rot=(0, 90, 0), seg=20, ring=8)
+    k.cyl(0.5, 0.16, (0, 0, -1.25), IRON, rot=(0, 90, 0), sides=20)
+    k.cyl(0.55, 0.36, (0, 0, 0), BRASS, rot=(0, 90, 0), sides=24, rough=0.3)
+
+
+def clock_hand_hr(k):
+    """Hour hand, 4.4 from the pivot to the tip, broad spade tip."""
+    k.box((0.16, 0.5, 3.6), (0, 0, 1.2), IRON, rough=0.4, bevel=0.03)
+    _diamond(k, 1.35, (0, 0, 3.45), IRON)
+    k.box((0.16, 0.22, 0.6), (0, 0, 4.4), IRON, rough=0.4, bevel=0.02)
+    k.cyl(0.55, 0.16, (0, 0, -0.85), IRON, rot=(0, 90, 0), sides=20)
+    k.cyl(0.42, 0.3, (0, 0, 0), BRASS, rot=(0, 90, 0), sides=24, rough=0.3)
+
+
+def gear(k):
+    """A brass clock gear, radius 2 (tooth tips 2.35), axle along x. Scale it (2 = a 4.7-stud giant)."""
+    R, n = 2.0, 18
+    k.torus(R - 0.25, 0.3, (0, 0, 0), BRASS, rot=(0, 90, 0), seg=36, ring=8, rough=0.35)
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        k.box((0.5, 0.6, 0.42), (0, (R + 0.12) * math.cos(a), (R + 0.12) * math.sin(a)), BRASS,
+              rot=(math.degrees(a), 0, 0), rough=0.35, bevel=0.05)
+    for i in range(5):
+        b = 2 * math.pi * i / 5 + 0.3
+        L = R - 0.45
+        k.box((0.36, L, 0.34), (0, L / 2 * math.cos(b), L / 2 * math.sin(b)), "#a8781f",
+              rot=(math.degrees(b), 0, 0), rough=0.4, bevel=0.04)
+    k.cyl(0.6, 0.7, (0, 0, 0), "#8a6420", rot=(0, 90, 0), sides=20, rough=0.4)
+    k.cyl(0.22, 1.5, (0, 0, 0), IRON, rot=(0, 90, 0), sides=12)
+
+
+def lever_base(k):
+    """The clock's big control lever: iron housing with brass cheeks (the arm is lever_arm, pivot 1.3 up)."""
+    k.box((2.4, 2.0, 0.25), (0, 0, 0.12), "#3b3b44", rough=0.5, bevel=0.06)
+    k.box((1.2, 1.7, 1.1), (0, 0, 0.75), IRON, rough=0.4, bevel=0.12)
+    for sx in (-1, 1):
+        k.box((0.14, 1.9, 1.3), (sx * 0.66, 0, 1.0), BRASS, rough=0.3, bevel=0.05)
+        for j, c in enumerate(("#16a34a", "#facc15", "#dc2626")):      # back / stop / forward marks
+            k.box((0.05, 0.3, 0.16), (sx * 0.74, -0.6 + j * 0.6, 1.5), c, emit=0.4, bevel=0.0)
+
+
+def lever_arm(k):
+    """The lever's arm, pivot at the origin (axle along x): pitch tips it forward (+) or back (-)."""
+    k.cyl(0.4, 1.4, (0, 0, 0), BRASS, rot=(0, 90, 0), sides=20, rough=0.3)
+    k.box((0.32, 0.32, 3.9), (0, 0, 2.0), IRON, rough=0.4, bevel=0.08)
+    k.box((0.4, 0.4, 0.8), (0, 0, 3.5), "#2a1a12", rough=0.8, bevel=0.1)
+    k.sphere(0.5, (0, 0, 4.25), "#dc2626", rough=0.3)
+
+
+def _bell_body(k, H=6.5, top=-0.4):
+    """Lathe-turned bronze bell, crown at z = top, mouth H below: outer wall, lip and inner wall in one shell."""
+    outer = [(0.03, 0.0), (0.22, -0.02), (0.3, -0.1), (0.32, -0.28), (0.35, -0.48), (0.41, -0.68), (0.48, -0.86),
+             (0.53, -0.96), (0.53, -1.0)]
+    inner = [(0.47, -1.0), (0.45, -0.9), (0.38, -0.7), (0.31, -0.5), (0.27, -0.3), (0.24, -0.15), (0.03, -0.1)]
+    seg = 36
+    bm = bmesh.new()
+    rows = []
+    for (r, z) in outer + inner:
+        rows.append([bm.verts.new((r * H * math.cos(2 * math.pi * s / seg), r * H * math.sin(2 * math.pi * s / seg),
+                                   top + z * H)) for s in range(seg)])
+    for a, b in zip(rows[:-1], rows[1:]):
+        for s in range(seg):
+            bm.faces.new((a[s], a[(s + 1) % seg], b[(s + 1) % seg], b[s]))
+    bm.faces.new(rows[0][::-1])
+    bm.faces.new(rows[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    k._ob(bm, BRONZE, (0, 0, 0), (0, 0, 0), 0.28, 0.0, 0.0, True)
+    k.torus(0.5 * H, 0.09, (0, 0, top - 0.62 * H), "#8a5a1c", seg=36, ring=8, rough=0.3)      # decorative bands
+    k.torus(0.41 * H, 0.07, (0, 0, top - 0.3 * H), "#8a5a1c", seg=36, ring=8, rough=0.3)
+    k.box((0.16, 0.16, 0.5 * H), (0, 0, top - 0.42 * H), IRON)                                # clapper
+    k.sphere(0.42, (0, 0, top - 0.7 * H), IRON, rough=0.4)
+
+
+def _bell_yoke(k, H=6.5):
+    k.box((H * 0.95, 1.0, 0.9), (0, 0, 0.0), "#6b4423", rough=0.8, bevel=0.1)
+    for sx in (-1, 1):
+        k.box((0.3, 1.1, 1.4), (sx * 0.9, 0, -0.5), IRON, bevel=0.05)
+        k.cyl(0.32, 0.6, (sx * H * 0.5, 0, 0.0), IRON, rot=(0, 90, 0), sides=16)
+    k.cyl(0.7, 0.6, (0, 0, -0.55), BRONZE, sides=20, rough=0.3)
+
+
+def bell(k):
+    """The tower's big bronze bell, 6.5 tall, hung from its yoke axle at the origin (path pitch swings it)."""
+    _bell_yoke(k)
+    _bell_body(k)
+
+
+def bell_legs(k):
+    """The bell with Mr. Tock inside: only his legs and shiny shoes stick out of the mouth, kicking."""
+    bell(k)
+    mouth = -0.4 - 6.5
+    for sx, kick in ((-1, 18), (1, -14)):
+        a = math.radians(kick)
+        L = 2.6
+        cx, cz = sx * 0.66, mouth + 0.3 - L / 2 * math.cos(a)
+        cy = L / 2 * math.sin(a)
+        k.box((1.2, 1.2, L), (cx, cy, cz), "#3a3a46", rot=(kick, 0, 0), rough=0.7, bevel=0.06)
+        sz = mouth + 0.3 - L * math.cos(a)
+        sy = L * math.sin(a)
+        k.box((1.28, 1.6, 0.45), (cx, sy + 0.25, sz), "#0f0f12", rot=(kick, 0, 0), rough=0.2, bevel=0.1)
+
+
+def bell_rope(k):
+    """A thick hemp bell rope hanging 17 studs from a beam: bottom end (a knotted, frayed tail) at the origin."""
+    hemp, dark = "#c9a46a", "#a8834a"
+    k.cyl(0.13, 16.2, (0, 0, 8.8), hemp, sides=10, rough=0.95)
+    for z in range(2, 17, 2):                               # twist bands so it reads as rope, not a pole
+        k.cyl(0.145, 0.22, (0, 0, z + 0.4), dark, sides=10, rough=0.95)
+    k.sphere(0.32, (0, 0, 0.75), dark, scale=(1, 1, 0.8), rough=0.95)     # the grip knot
+    k.cyl(0.16, 0.5, (0, 0, 0.3), hemp, r2=0.24, sides=10, rough=1.0)     # frayed tail
+    k.box((0.5, 0.5, 0.3), (0, 0, 17.0), "#3a2a1a", rough=0.8)           # iron eye on the beam
+
+
+def door_school(k):
+    """One leaf of the school's double door, hinged at x = 0 and extending to +x (swing it with path yaw)."""
+    k.box((3.0, 0.3, 7.6), (1.5, 0, 3.8), "#1f4e8c", rough=0.55, bevel=0.06)
+    k.box((1.9, 0.36, 2.6), (1.5, 0, 5.3), "#cbe9ff", rough=0.08, emit=0.25, bevel=0.03)
+    k.box((2.1, 0.38, 0.16), (1.5, 0, 6.65), "#e5e7eb", bevel=0.02)
+    k.box((2.1, 0.38, 0.16), (1.5, 0, 3.95), "#e5e7eb", bevel=0.02)
+    k.box((0.2, 0.55, 1.5), (2.55, 0, 3.4), "#d1d5db", rough=0.25, bevel=0.06)
+
+
+def hair_dryer(k):
+    k.box((0.36, 0.42, 0.95), (0, 0, 0.47), "#f472b6", bevel=0.12)
+    k.cyl(0.36, 1.3, (0, 0.35, 1.15), "#f472b6", rot=(90, 0, 0), sides=20)
+    k.cyl(0.25, 0.45, (0, 1.2, 1.15), "#fbcfe8", rot=(-90, 0, 0), r2=0.19, sides=20)
+    k.cyl(0.37, 0.1, (0, -0.33, 1.15), "#9ca3af", rot=(90, 0, 0), sides=20)
+    k.box((0.12, 0.08, 0.18), (0, 0.22, 0.75), "#fde047", emit=0.5, bevel=0.0)
+
+
+def top_hat(k):
+    """Mr. Tock's top hat (black, red band), brim at z = 0."""
+    k.cyl(1.05, 0.09, (0, 0, 0.045), "#111114", sides=32, rough=0.4, bevel=0.02)
+    k.cyl(0.66, 1.5, (0, 0, 0.84), "#111114", r2=0.71, sides=32, rough=0.35)
+    k.cyl(0.675, 0.3, (0, 0, 0.26), "#b91c1c", sides=32, rough=0.5, bevel=0.0)
+
+
+def pocket_watch(k):
+    k.cyl(0.38, 0.14, (0, 0, 0.45), "#d4a017", rot=(90, 0, 0), sides=24, rough=0.25)
+    k.cyl(0.31, 0.03, (0, 0.08, 0.45), "#fffbeb", rot=(90, 0, 0), sides=24, bevel=0.0)
+    k.box((0.035, 0.02, 0.22), (0, 0.1, 0.53), "#111111", bevel=0.0)
+    k.box((0.16, 0.02, 0.035), (0.07, 0.1, 0.45), "#111111", bevel=0.0)
+    k.cyl(0.07, 0.12, (0, 0, 0.88), "#d4a017", sides=12)
+    k.torus(0.09, 0.025, (0, 0, 0.99), "#d4a017", rot=(90, 0, 0), seg=14, ring=6)
+
+
+def soup_bowl(k):
+    k.cyl(0.5, 0.45, (0, 0, 0.22), "#f8fafc", r2=0.65, sides=24)
+    k.cyl(0.6, 0.05, (0, 0, 0.43), "#f59e0b", sides=24, bevel=0.0)
+    for i, (x, z) in enumerate(((-0.15, 0.78), (0.12, 1.08), (-0.05, 1.4))):
+        k.sphere(0.17 + 0.05 * i, (x, 0, z), "#f1f5f9", rough=1.0, emit=0.35)
+
+
+def megaphone(k):
+    k.box((0.3, 0.35, 0.8), (0, 0, 0.4), "#374151", bevel=0.08)
+    k.cyl(0.2, 0.5, (0, 0.05, 1.0), "#f8fafc", rot=(90, 0, 0), sides=16)
+    k.cyl(0.25, 1.3, (0, 0.85, 1.0), "#dc2626", rot=(-90, 0, 0), r2=0.72, sides=24)
+
+
+def _backpack(k, color, dark):
+    k.box((1.3, 0.7, 1.6), (0, 0, 0.8), color, bevel=0.18)
+    k.box((1.0, 0.28, 0.7), (0, 0.42, 0.55), dark, bevel=0.1)
+    for sx in (-1, 1):
+        k.box((0.2, 0.14, 1.4), (sx * 0.4, -0.42, 0.85), "#1f2937", bevel=0.04)
+    k.torus(0.2, 0.05, (0, 0, 1.68), "#1f2937", rot=(90, 0, 0), seg=14, ring=6)
+
+
+def backpack(k):
+    _backpack(k, "#ef4444", "#b91c1c")
+
+
+def backpack_b(k):
+    _backpack(k, "#3b82f6", "#1d4ed8")
+
+
+def backpack_y(k):
+    _backpack(k, "#facc15", "#ca8a04")
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon egg egg_pink egg_green egg_shell "
+    "clock_hand_min clock_hand_hr gear lever_base lever_arm bell bell_legs door_school hair_dryer top_hat pocket_watch "
+    "soup_bowl megaphone backpack backpack_b backpack_y bell_rope").split()}
 
 
 def build(name, parent=None):

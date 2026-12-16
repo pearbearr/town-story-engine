@@ -1,0 +1,19 @@
+{
+  "name": "tf15",
+  "role": "townsfolk grown-up (background extra)",
+  "height": 1.1,
+  "body_colors": {
+    "head": "#9C6644",
+    "torso": "#9C6644",
+    "left_arm": "#9C6644",
+    "right_arm": "#9C6644",
+    "left_leg": "#9C6644",
+    "right_leg": "#9C6644"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    14603381296
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf15_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf15_pants.png"
+}

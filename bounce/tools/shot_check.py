@@ -85,6 +85,7 @@ def _prop_boxes(S, t):
     for p in S.props:
         if p.get("kind") in ("box", "lib") and _visible_prop(p, t):
             x, y, z, yaw = _prop_at(p, t)
+            z += p.get("zb", 0.0)                  # hanging props (the bell) reach below their origin
             sx, sy, sz = p["size"]
             if abs(((yaw + 45) % 180) - 45) > 45:          # turned ~90 deg: swap the footprint
                 sx, sy = sy, sx
@@ -209,7 +210,8 @@ def check(S, fps=12):
         if pr.get("kind") not in ("lib", "box") or not pr.get("said"):   # only props this beat's line names
             continue
         (x, y, z), (sx, sy, sz) = pr["pos"], pr["size"]
-        c = [x, y, z + sz / 2]
+        zb = pr.get("zb", 0.0)                             # hanging props (the bell): bottom below the origin
+        c = [x, y, z + zb + sz / 2]
         if pr.get("path"):                                 # moving prop: judged where it is during each shot
             c = None
         best = 0.0
@@ -218,7 +220,7 @@ def check(S, fps=12):
             for t in (t0 + 0.1, (t0 + t1) / 2):
                 if pr.get("path"):
                     px_, py_, pz_, _ = _prop_at(pr, t)
-                    c = [px_, py_, pz_ + sz / 2]
+                    c = [px_, py_, pz_ + zb + sz / 2]
                 smp = cam.sample(t)
                 p, tgt, fov = smp["pos"], smp["target"], smp["fov"]
                 fwd = _norm(_sub(tgt, p))

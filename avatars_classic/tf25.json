@@ -1,0 +1,19 @@
+{
+  "name": "tf25",
+  "role": "townsfolk grown-up (background extra)",
+  "height": 1.1,
+  "body_colors": {
+    "head": "#FFE0BD",
+    "torso": "#FFE0BD",
+    "left_arm": "#FFE0BD",
+    "right_arm": "#FFE0BD",
+    "left_leg": "#FFE0BD",
+    "right_leg": "#FFE0BD"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    10154313766
+  ],
+  "shirt": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf25_shirt.png",
+  "pants": "/Users/perryp./Downloads/town-story-engine-main/assets/generated/outfits/tf25_pants.png"
+}

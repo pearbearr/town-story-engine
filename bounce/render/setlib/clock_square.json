@@ -1,0 +1,9 @@
+{
+  "use": "a town square with a giant clock tower across the street: the school doorway, a bus stop, a bakery, a flower shop and a clock repair shop, people running late, the clock striking (look day / dusk / night)",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-13, -12, 13, 11],
+  "lanes": [[-60, -14.6, 60, -14.6], [-60, -25.9, 60, -25.9], [-60, 16.6, 60, 16.6]],
+  "spots": [[-15.8, 3.0, -75], [-16.3, 10.2, -110], [17.0, -2.5, 100], [16.8, 10.6, 135], [-5.6, -28.7, 20], [5.6, -28.9, -25]]
+}

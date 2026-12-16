@@ -1,0 +1,10 @@
+{
+  "use": "inside the clock tower: the back of the giant glowing clock face, the bell beam, gears, a workbench, the stairwell coming up through the floor (look room = day; hall_night = moonlit night)",
+  "look": "room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-9, -10, 9, 9],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}
