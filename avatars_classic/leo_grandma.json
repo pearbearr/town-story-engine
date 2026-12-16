@@ -1,0 +1,33 @@
+{
+  "name": "leo_grandma",
+  "role": "Leo's grandma (does the worm)",
+  "height": 1.05,
+  "skin": "#F2C6A8",
+  "paint": {
+    "top": {
+      "style": "track",
+      "color": "#EC4899",
+      "trim": "#BE185D",
+      "stripe": "#FFFFFF"
+    },
+    "bottom": {
+      "style": "track",
+      "color": "#EC4899",
+      "stripe": "#FFFFFF",
+      "shoes": "#FFFFFF",
+      "sole": "#9CA3AF"
+    }
+  },
+  "hair_from": [
+    [
+      "grandma",
+      0
+    ],
+    [
+      "mrsclaus",
+      1
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

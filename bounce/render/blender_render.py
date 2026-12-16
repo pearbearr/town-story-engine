@@ -120,6 +120,10 @@ for name, avatar in data["actors"].items():
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
+    sc = float(rig["data"].get("scale", 1.0))          # giant characters (the Boogie Monster): avatar.json "scale"
+    if sc != 1.0:
+        rig["root"].scale = (sc, sc, sc)
+    rig["scale"], rig["avatar"], rig["dir"] = sc, avatar, adir
     rigs[name] = rig
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
@@ -373,8 +377,12 @@ def _make_hole(aname):
     HOLES[aname] = (root, objs)
 
 
+# a pit only for a real sink: dance dips and crouches (a few tenths of a stud per body size) never open one, and
+# actors standing in a pit the set already has (bake "no_pit") don't get a second one
+NO_PIT = set(data.get("no_pit", []))
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    lim = 0.4 * rigs[aname]["scale"]
+    if aname not in NO_PIT and any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -lim for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -407,11 +415,14 @@ for name, rig in rigs.items():
 face_imgs = {}
 
 
-def face_image(fname):
-    if fname not in face_imgs:
-        p = os.path.join(FACES, fname + ".png")
-        face_imgs[fname] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
-    return face_imgs[fname]
+def face_image(fname, avatar_dir=None):
+    """A face by name: the avatar's own set first (<avatar>/faces/<name>.png, e.g. the monster), else the shared one."""
+    key = (fname, avatar_dir)
+    if key not in face_imgs:
+        own = os.path.join(avatar_dir, "faces", fname + ".png") if avatar_dir else None
+        p = own if own and os.path.exists(own) else os.path.join(FACES, fname + ".png")
+        face_imgs[key] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
+    return face_imgs[key]
 
 
 # ------------------------------------------------------------------ compositor: bloom + grade
@@ -581,11 +592,12 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08
+            ksc = rigs[name]["scale"]
+            show = vis and depth > 0.4 * ksc
             for o in objs:
                 o.hide_render = not show
             if show:
-                rad = 1.35 + 0.25 * min(1.0, depth / 2.0) + 0.25 * st.get("girth", 0.0)
+                rad = (1.35 + 0.25 * min(1.0, depth / 2.0) + 0.25 * st.get("girth", 0.0)) * ksc
                 root.location = (st["loc"][0], st["loc"][1], HOLE_Z.get((name, scn.frame_current), 0.0))
                 root.scale = (rad, rad, 1.0)
         if name in BUGS:
@@ -597,7 +609,7 @@ def _apply_frame(scn, *_):
         fn = st.get("face")
         if name in face_nodes:
             node, orig = face_nodes[name]
-            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
+            node.image = (face_image(fn, rigs[name]["dir"]) if fn else None) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot

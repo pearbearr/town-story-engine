@@ -11,3 +11,7 @@ cast_lineup.png
 
 # your own recording notes
 FILMING_NOTES.md
+
+# three.js (bounce/threejs): installed by setup_check.py --fix / npm install; the player bundle is rebuilt on demand
+node_modules/
+bounce/threejs/player.bundle.js

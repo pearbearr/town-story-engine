@@ -606,12 +606,88 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ the Boogie Monster (2026-12-16)
+
+_DISCO = {}
+
+
+def _disco_mats():
+    """Mirror tiles: three metallic greys and a few glinting tiles (bloom makes them sparkle)."""
+    if not _DISCO:
+        for name, col, rough, emit in (("disco_a", "#d9dde6", 0.12, 0.0), ("disco_b", "#aeb4c2", 0.18, 0.0),
+                                       ("disco_c", "#eef1f7", 0.08, 0.0), ("disco_glint", "#ffffff", 0.1, 5.0),
+                                       ("disco_glint_p", "#f0abfc", 0.1, 3.5)):
+            m = S.mat(name, col, rough, emit)
+            try:
+                bsdf = m.node_tree.nodes["Principled BSDF"]
+                bsdf.inputs["Metallic"].default_value = 0.0 if emit else 0.9
+            except Exception:
+                pass
+            _DISCO[name] = m
+    return _DISCO
+
+
+def disco_ball(k, r=0.62):
+    """A mirror ball: flat-shaded tiles in several metallic greys, some glinting, and a hanging ring on top."""
+    mats = _disco_mats()
+    rng = random.Random(5)
+    U, V = 22, 14
+    buckets = {n: [] for n in mats}
+    for j in range(V):
+        th0, th1 = math.pi * j / V, math.pi * (j + 1) / V
+        for i in range(U):
+            ph0, ph1 = 2 * math.pi * i / U, 2 * math.pi * (i + 1) / U
+            q = [(r * math.sin(th) * math.cos(ph), r * math.sin(th) * math.sin(ph), r + r * math.cos(th))
+                 for th, ph in ((th0, ph0), (th0, ph1), (th1, ph1), (th1, ph0))]
+            u = rng.random()
+            name = "disco_glint" if u < 0.05 else "disco_glint_p" if u < 0.08 else rng.choice(("disco_a", "disco_b", "disco_c"))
+            buckets[name].append(q)
+    for name, quads in buckets.items():
+        if not quads:
+            continue
+        bm = bmesh.new()
+        for q in quads:
+            vs = [bm.verts.new(c) for c in q]
+            try:
+                bm.faces.new(vs)
+            except ValueError:
+                pass
+        me = bpy.data.meshes.new("disco")
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(mats[name])
+        ob = bpy.data.objects.new(k.name + "_tiles", me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = k.root
+    k.torus(0.12, 0.035, (0, 0, 2 * r + 0.08), "#9ca3af", rot=(90, 0, 0), seg=16, ring=8, rough=0.3)
+
+
+def shoe(k):
+    """The mailman's black work shoe (it flies off)."""
+    k.box((0.72, 1.45, 0.18), (0, 0.05, 0.09), "#2b2b2b", rough=0.7, bevel=0.06)        # sole
+    k.box((0.66, 1.2, 0.42), (0, -0.05, 0.36), "#111111", rough=0.45, bevel=0.14)       # upper
+    k.box((0.64, 0.5, 0.3), (0, 0.48, 0.3), "#111111", rough=0.45, bevel=0.12)          # toe
+    for z, y in ((0.5, 0.08), (0.56, -0.12)):
+        k.box((0.5, 0.06, 0.05), (0, y, z), "#f8fafc", rough=0.6, bevel=0.0)          # laces
+
+
+def speaker(k):
+    """A big black speaker cabinet, woofers facing +y."""
+    k.box((2.4, 2.0, 4.2), (0, 0, 2.1), "#16161d", rough=0.7, bevel=0.12)
+    for z, r in ((1.2, 0.85), (2.95, 0.6)):
+        k.cyl(r, 0.12, (0, 1.02, z), "#3a3a46", rot=(90, 0, 0), sides=24, rough=0.5)
+        k.cyl(r * 0.55, 0.16, (0, 1.06, z), "#0b0b10", rot=(90, 0, 0), sides=20, rough=0.4)
+        k.cyl(r * 0.18, 0.2, (0, 1.1, z), "#5b5b6b", rot=(90, 0, 0), sides=12, rough=0.3)
+    k.box((2.0, 0.06, 0.2), (0, 1.02, 3.95), "#a855f7", rough=0.4, emit=2.0, bevel=0.0)  # light strip
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon disco_ball shoe "
+    "speaker").split()}
 
 
 def build(name, parent=None):

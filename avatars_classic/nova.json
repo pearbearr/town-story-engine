@@ -1,0 +1,29 @@
+{
+  "name": "nova",
+  "role": "Nova, Leo's best friend and the best dancer in town",
+  "height": 1.0,
+  "skin": "#8D5A3B",
+  "paint": {
+    "top": {
+      "style": "track",
+      "color": "#14B8A6",
+      "trim": "#0F766E",
+      "stripe": "#FFFFFF"
+    },
+    "bottom": {
+      "style": "joggers",
+      "color": "#111827",
+      "stripe": "#F472B6",
+      "shoes": "#FFFFFF",
+      "sole": "#F472B6"
+    }
+  },
+  "hair_from": [
+    [
+      "zoe",
+      0
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

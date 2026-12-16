@@ -6,6 +6,9 @@
                                                                 default, see settings.json) -> vo.wav + word timings.
                                                                 Your own recording at audio/vo_raw.mp3 always wins.
                                                                 --redo makes a new voice even if one exists.
+    python make_video.py music <name>                           dance videos: beat grid + stand-in track (plan.json
+                                                                "music"; also runs after voice). Your own song:
+                                                                audio/song.mp3 + bounce/tools/song_swap.py
     python make_video.py check <name>                           every beat: picture matches the line, collisions
                                                                 (incl. extras/creatures), hook motion, cut rate,
                                                                 camera (back of head, blocked, tiny, edge, inside)
@@ -70,7 +73,9 @@ def cmd_new(a):
 def make_voice(d):
     sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
     import make_voice as MV
-    MV.make(d)
+    pp = os.path.join(d, "plan.json")
+    v = json.load(open(pp, encoding="utf8")).get("voice", {}) if os.path.exists(pp) else {}
+    MV.make(d, speed=v.get("speed"))            # plan.json "voice": {"speed": 1.0} overrides settings.json
     return True
 
 
@@ -81,8 +86,50 @@ def cmd_voice(a):
     have = glob.glob(os.path.join(d, "audio", "vo_raw.*"))
     if not have or a.redo:
         make_voice(d)
+    pp = os.path.join(d, "plan.json")
+    plan = json.load(open(pp, encoding="utf8")) if os.path.exists(pp) else {}
+    gaps = sum(b.get("pause_after", 0.0) for b in plan.get("beats", []))     # dance breaks: no narration there
     subprocess.run([sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"),
-                    str(a.target)], check=True)
+                    str(max(5.0, a.target - gaps))], check=True)
+    if gaps:
+        add_pauses(d, plan)
+    if plan.get("music"):                       # dance videos: the beat grid + the stand-in track (beat_music.py)
+        subprocess.run([sys.executable, os.path.join(B, "tools", "beat_music.py"), d], check=True)
+
+
+def add_pauses(d, plan):
+    """Open a silent gap after every beat with "pause_after": seconds (a dance break with no narration): the
+    voice gets silence there and every later word moves later."""
+    import wave
+    import numpy as np
+    tp = os.path.join(d, "timings.json")
+    tm = json.load(open(tp))
+    wp = os.path.join(d, "audio", "vo.wav")
+    w = wave.open(wp)
+    sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
+    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, ch)
+    w.close()
+    k, cuts = 0, []
+    for b in plan["beats"]:
+        k += len(b["text"].split())
+        if b.get("pause_after") and k < len(tm["times"]):
+            cuts.append((k, float(b["pause_after"])))
+    for k, gap in reversed(cuts):               # from the end, so earlier indices stay valid
+        e, s_next = tm["times"][k - 1][1], tm["times"][k][0]
+        at = (e + s_next) / 2
+        i = int(at * sr)
+        x = np.concatenate([x[:i], np.zeros((int(gap * sr), ch), np.int16), x[i:]])
+        tm["times"] = tm["times"][:k] + [[round(t0 + gap, 3), round(t1 + gap, 3)] for t0, t1 in tm["times"][k:]]
+        tm["duration"] = round(tm["duration"] + gap, 3)
+    w = wave.open(wp, "w")
+    w.setnchannels(ch)
+    w.setsampwidth(sw)
+    w.setframerate(sr)
+    w.writeframes(x.astype(np.int16).tobytes())
+    w.close()
+    json.dump(tm, open(tp, "w"), indent=0)
+    print("dance breaks: %s -> %.1f s total" % (", ".join("%.1f s after word %d" % (g, k) for k, g in cuts),
+                                                tm["duration"]))
 
 
 def cmd_dub(a):
@@ -231,7 +278,7 @@ def cmd_cast():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo"])
+    ap.add_argument("cmd", choices=["new", "voice", "music", "check", "preview", "final", "post", "dub", "cast", "demo"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--script")
     ap.add_argument("--text")
@@ -254,6 +301,8 @@ def main():
         cmd_new(a)
     elif a.cmd == "voice":
         cmd_voice(a)
+    elif a.cmd == "music":                      # dance videos: beat grid + stand-in track again (after plan edits)
+        subprocess.run([sys.executable, os.path.join(B, "tools", "beat_music.py"), clip_dir(a.name)], check=True)
     elif a.cmd == "check":
         cmd_check(a)
     elif a.cmd == "preview":

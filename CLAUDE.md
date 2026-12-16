@@ -39,7 +39,11 @@ python make_video.py voice <name> --target <sec>     narration (free voice by de
 python make_video.py check <name>                    finds staging problems: fix every one
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
+python make_video.py music <name>                    dance videos: beat grid + stand-in beat (also runs after voice)
+python bounce/tools/song_swap.py <clip>              the user's own song onto the beat grid (then: make_video.py post)
+python bounce/threejs/make_preview.py <clip>         the whole animation in a browser (preview.html), no rendering
 python new_character.py ...                          make a character (see CHARACTERS.md)
+python tools/paint_cast.py <name>                    make a character with painted clothes (no Roblox needed)
 ```
 
 ## Rules for every video (the house style)
@@ -67,4 +71,6 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/tools/plan_story.py` | plan.json format (docstring) -> animated segments |
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
+| `examples/boogie_monster/` | a 2-minute dance video: three.js dances, beat grid, music, new set and characters |
+| `bounce/threejs/` | three.js: dance moves on the beat (`moves.mjs`, `choreo.mjs`) and the browser preview |
 | `assets/` | characters, set models, sounds, textures, fonts |

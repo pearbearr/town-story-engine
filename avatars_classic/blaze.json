@@ -1,0 +1,33 @@
+{
+  "name": "blaze",
+  "role": "Blaze, the show-off (rival)",
+  "height": 1.02,
+  "skin": "#F1C27D",
+  "paint": {
+    "top": {
+      "style": "varsity",
+      "color": "#DC2626",
+      "sleeve": "#FFFFFF",
+      "patch": "B",
+      "ink": "#DC2626"
+    },
+    "bottom": {
+      "style": "jeans",
+      "color": "#1F2937",
+      "shoes": "#DC2626",
+      "sole": "#FFFFFF"
+    }
+  },
+  "hair_from": [
+    [
+      "kai",
+      0
+    ],
+    [
+      "skye",
+      1
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

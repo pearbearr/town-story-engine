@@ -157,7 +157,8 @@
     "teeth"
    ],
    "need": [
-    "held:toothbrush"
+    "held:toothbrush",
+    "cast:monster"
    ]
   },
   {
@@ -545,7 +546,9 @@
     "verb:fall",
     "verb:drop",
     "verb:fall_back",
-    "verb:sink"
+    "verb:sink",
+    "verb:fall_into",
+    "verb:poof"
    ]
   },
   {
@@ -576,7 +579,8 @@
    ],
    "need": [
     "bug:antennae",
-    "verb:pop"
+    "verb:pop",
+    "verb:unpoof"
    ]
   },
   {
@@ -594,7 +598,9 @@
     "pointed"
    ],
    "need": [
-    "verb:point"
+    "verb:point",
+    "move:point_laugh",
+    "move:disco_point"
    ]
   },
   {
@@ -642,7 +648,9 @@
    "need": [
     "face:joy",
     "face:grin",
-    "face:happy"
+    "face:happy",
+    "move:point_laugh",
+    "move:laugh"
    ]
   },
   {
@@ -864,8 +872,7 @@
   },
   {
    "words": [
-    "soccer",
-    "ball"
+    "soccer"
    ],
    "need": [
     "prop:soccer_ball"
@@ -994,6 +1001,216 @@
     "verb:rock_race",
     "verb:run",
     "prop:finish_ribbon"
+   ]
+  },
+  {
+   "words": [
+    "ball",
+    "balls"
+   ],
+   "need": [
+    "prop:soccer_ball",
+    "prop:disco ball",
+    "held:disco_ball"
+   ]
+  },
+  {
+   "words": [
+    "disco"
+   ],
+   "need": [
+    "prop:disco ball",
+    "held:disco_ball"
+   ]
+  },
+  {
+   "words": [
+    "dance",
+    "dances",
+    "danced",
+    "dancing",
+    "dancer",
+    "dancers",
+    "out-dance"
+   ],
+   "need": [
+    "verb:dance"
+   ]
+  },
+  {
+   "words": [
+    "hole"
+   ],
+   "need": [
+    "set:town_square",
+    "verb:sink"
+   ]
+  },
+  {
+   "words": [
+    "square"
+   ],
+   "need": [
+    "set:town_square"
+   ]
+  },
+  {
+   "words": [
+    "shoe",
+    "shoes"
+   ],
+   "need": [
+    "prop:shoe"
+   ]
+  },
+  {
+   "words": [
+    "lamppost"
+   ],
+   "need": [
+    "set:town_square"
+   ]
+  },
+  {
+   "words": [
+    "worm"
+   ],
+   "need": [
+    "move:worm"
+   ]
+  },
+  {
+   "words": [
+    "robot"
+   ],
+   "need": [
+    "move:robot"
+   ]
+  },
+  {
+   "words": [
+    "chicken"
+   ],
+   "need": [
+    "move:chicken"
+   ]
+  },
+  {
+   "words": [
+    "spun",
+    "spin",
+    "spinning"
+   ],
+   "need": [
+    "move:spin"
+   ]
+  },
+  {
+   "words": [
+    "dizzy"
+   ],
+   "need": [
+    "move:dizzy",
+    "face:dizzy"
+   ]
+  },
+  {
+   "words": [
+    "jellyfish"
+   ],
+   "need": [
+    "move:jellyfish"
+   ]
+  },
+  {
+   "words": [
+    "backflip"
+   ],
+   "need": [
+    "move:backflip"
+   ]
+  },
+  {
+   "words": [
+    "knot"
+   ],
+   "need": [
+    "move:knot"
+   ]
+  },
+  {
+   "words": [
+    "music",
+    "song"
+   ],
+   "need": [
+    "set:town_square",
+    "prop:speaker"
+   ]
+  },
+  {
+   "words": [
+    "noon",
+    "clock"
+   ],
+   "need": [
+    "prop:clock",
+    "set:town_square"
+   ]
+  },
+  {
+   "words": [
+    "poof"
+   ],
+   "need": [
+    "verb:poof",
+    "verb:unpoof"
+   ]
+  },
+  {
+   "words": [
+    "tripped",
+    "trip"
+   ],
+   "need": [
+    "verb:fall"
+   ]
+  },
+  {
+   "words": [
+    "begged",
+    "beg"
+   ],
+   "need": [
+    "move:beg_bounce"
+   ]
+  },
+  {
+   "words": [
+    "climbs",
+    "climbed"
+   ],
+   "need": [
+    "verb:leap_out",
+    "verb:pop"
+   ]
+  },
+  {
+   "words": [
+    "copies",
+    "copy",
+    "copied"
+   ],
+   "need": [
+    "verb:copy"
+   ]
+  },
+  {
+   "words": [
+    "monster"
+   ],
+   "need": [
+    "cast:monster"
    ]
   }
  ]

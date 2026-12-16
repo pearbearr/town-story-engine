@@ -151,7 +151,8 @@ def _shot_problems(S, t, cam, subj, others):
         return out
     if frac < 0.12 and not lying:
         out.append("TINY: %s fills %d%% of the frame height" % (subj.name, round(frac * 100)))
-    if not lying:
+    spinning = abs(subj.world(t + 0.1)["yaw"] - subj.world(max(0.0, t - 0.1))["yaw"]) > math.radians(30)
+    if not lying and not spinning:                   # a dance spin shows the back for a moment: that's the move
         yaw = subj.world(t)["yaw"]
         f = [-math.sin(yaw), math.cos(yaw)]
         v = _norm([p[0] - head[0], p[1] - head[1], 0.0])

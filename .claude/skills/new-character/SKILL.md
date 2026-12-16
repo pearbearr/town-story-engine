@@ -43,6 +43,14 @@ A catalog id is the number in the item's web address: roblox.com/catalog/**64568
 
 Never ask for a Roblox password or a browser cookie, and refuse if someone offers one. The API key is the safe way.
 
+**D. Painted outfits (no Roblox install, no account, works on any computer).** Write a recipe
+`avatars_classic/<name>.json` with `"paint"` (top/bottom styles and colours), `"skin"`, `"height"`, `"role"` and
+`"hair_from": [[character, accessory index], ...]`, then `python tools/paint_cast.py <name>`. The styles are listed
+at the top of `tools/paint_cast.py` (graphic tees, hoodies, track/varsity jackets, polos, uniforms, suits, chef
+jackets; jeans, joggers, track pants, shorts with socks). Use this when Roblox isn't installed (ways A-C fail with
+"Roblox install not found") or when the user wants clothes that don't exist in the cast. Giant or odd creatures:
+see `tools/make_monster.py` (the Boogie Monster: a painted R6 body with `"scale"`, its own faces and horns).
+
 ## 3. Show them
 
 ```
@@ -56,7 +64,7 @@ refresh the full cast picture: `python tools/cast_picture.py` then copy it over 
 ## If it fails
 
 - "not bundled ... add a free ROBLOX_API_KEY": that item isn't included; use way A/B, or set up the key (C).
-- "Roblox install not found": making characters needs Roblox installed (free from roblox.com/download). Videos with
-  existing characters work without it.
+- "Roblox install not found": ways A-C need Roblox installed (free from roblox.com/download). Use way D (painted
+  outfits) instead, or videos with the existing characters.
 - "Roblox refused the API key": the key needs the **legacy-asset:manage** permission, may be expired, or its IP
   allowlist doesn't include their computer. See CHARACTERS.md.

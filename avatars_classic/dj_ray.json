@@ -1,0 +1,32 @@
+{
+  "name": "dj_ray",
+  "role": "DJ Ray, plays the music in the square",
+  "height": 1.1,
+  "skin": "#6B4430",
+  "paint": {
+    "top": {
+      "style": "graphic_tee",
+      "color": "#111827",
+      "graphic": "note",
+      "ink": "#FACC15"
+    },
+    "bottom": {
+      "style": "jeans",
+      "color": "#6B7280",
+      "shoes": "#FACC15",
+      "sole": "#FFFFFF"
+    }
+  },
+  "hair_from": [
+    [
+      "pizza_guy",
+      0
+    ],
+    [
+      "skye",
+      1
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "mailman",
+  "role": "the mailman (his shoe flies off)",
+  "height": 1.15,
+  "skin": "#A0704B",
+  "paint": {
+    "top": {
+      "style": "uniform",
+      "color": "#93C5FD",
+      "collar": "#1E3A8A"
+    },
+    "bottom": {
+      "style": "shorts",
+      "color": "#1E3A8A",
+      "shoes": "#111111",
+      "sole": "#111111",
+      "socks": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ]
+    }
+  },
+  "hair_from": [
+    [
+      "fogg",
+      0
+    ],
+    [
+      "principal",
+      1
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

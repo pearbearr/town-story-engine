@@ -52,6 +52,12 @@ Then fill in every beat:
 - If no set fits a place in the script, you can build one (STORY_PIPELINE "Making and keeping new sets"), or pick
   the closest set. Tell the user which.
 
+**Dance or music videos** (someone dances, a song matters): read "Dance kit" in STORY_PIPELINE. Dances are the
+verb `dance` (three.js moves on the beat), dance breaks are `"pause_after"` on a beat, the music is plan.json
+`"music"` (tempo changes, stop, drop). `examples/boogie_monster/` is a full example (its `make_plan.py` writes a long
+plan from code). You can't download songs: make the video on the stand-in beat, and tell the user how to add their
+own copy afterwards (examples/boogie_monster/README.md "Using the real song").
+
 ## 4. Voice
 
 ```
@@ -85,6 +91,10 @@ few seconds). Check: the right place for each line, faces visible, nobody tiny o
 the hook moves. Fix what's wrong in plan.json, then check + preview again. One or two rounds is normal.
 
 You can offer the preview to the user too: `bounce/clips/<name>/out.mp4` (small, quick quality).
+
+**Quick look without rendering** (any video, great when rendering is slow): `python bounce/threejs/make_preview.py
+bounce/clips/<name>` makes `preview.html`, the whole animation playing in a browser with the voice and captions.
+Send it to the user.
 
 ## 7. Final
 

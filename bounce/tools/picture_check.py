@@ -28,6 +28,8 @@ def _evidence(b):
                 ev.add("model:" + nm.lower())
         if p.get("prop") in ("homework", "homework_desk"):
             ev.add("prop:homework")
+        if any(len(k) > 4 and float(k[4]) > 1.0 for k in p.get("path", [])):   # a prop arcing through the air
+            ev.add("verb:fly")
     for d in b.get("do", []):
         v = d.get("do")
         ev.add("verb:" + str(v))
@@ -58,6 +60,26 @@ def _evidence(b):
             ev.update({"held:" + d.get("item", "marker"), "held:*"})
         if v == "scoop":
             ev.update({"verb:carry", "held:*"})
+        if v == "dance":                                 # three.js dances: the move names are evidence too
+            if d.get("move"):
+                ev.add("move:" + d["move"])
+            if d.get("copy"):
+                ev.add("verb:copy")
+                ev.update("move:" + e["move"] for e in b.get("do", []) if e.get("do") == "dance" and e.get("move"))
+        if v == "poof":
+            ev.add("prop:disco ball")
+        if v == "unpoof":
+            ev.update({"verb:pop", "prop:disco ball"})
+        if v == "leap_out":
+            ev.update({"verb:jump", "verb:pop"})
+        if v == "fall_into":
+            ev.update({"verb:fall", "verb:sink"})
+    for fr in b.get("frames", []):                       # invisible framing boxes (a clock, the hole)
+        ev.add("prop:" + fr["name"].lower())
+    for who in list(b.get("place", {})) + [n for d in b.get("do", []) for n in
+                                            (d["who"] if isinstance(d.get("who"), list) else [d.get("who")])]:
+        if who:
+            ev.add("cast:" + str(who))
     for _n, st in (b.get("bugs") or {}).items():
         st = float(st)
         if st > 0:

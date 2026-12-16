@@ -1,0 +1,32 @@
+{
+  "name": "leo",
+  "role": "Leo, the worst dancer in town (narrator)",
+  "height": 1.0,
+  "skin": "#E0AC86",
+  "paint": {
+    "top": {
+      "style": "graphic_tee",
+      "color": "#F97316",
+      "graphic": "bolt",
+      "ink": "#FFF7D6"
+    },
+    "bottom": {
+      "style": "shorts",
+      "color": "#2563EB",
+      "shoes": "#FFFFFF",
+      "sole": "#EF4444",
+      "socks": [
+        "#EF4444",
+        "#22C55E"
+      ]
+    }
+  },
+  "hair_from": [
+    [
+      "red",
+      1
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

@@ -86,7 +86,7 @@ When no set in `core/setinfo.py` or `render/setlib/*.json` fits the line's place
    stills: full background, no camera inside props, no empty sky or void.
 5. Keep it. It is now in the catalogue for every future video.
 
-Saved sets: `north_pole` (Santa's Workshop, snow, tree, sleigh, reindeer).
+Saved sets: `north_pole` (Santa's Workshop, snow, tree, sleigh, reindeer), `town_square` (the dance kit below).
 
 ## 0e. Characters
 
@@ -366,6 +366,53 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
   invisible framing box. Shoot it with `{"on": "prop:maze_ring", "size": "wide", "height": "top"}`.
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
+
+### Dance kit: three.js choreography, the beat grid, music, the Boogie Monster (2026-12-16)
+
+Built for "The Boogie Monster" (`examples/boogie_monster/`, 2 minutes). Reusable for any dance or music premise.
+
+- **Dances are three.js** (`bounce/threejs/`, needs Node.js: `setup_check.py --fix` installs it). Moves live in
+  `threejs/moves.mjs`, measured in beats: bounce, sway, two_step, raise_roof, disco_point, shimmy, clap,
+  point_laugh, groove, freeze, flail (the worst dancer), robot, chicken, spin, dizzy, jellyfish, worm (lying),
+  stomp (heavy landings: dust, thud, camera shake), monster_groove, knot, tired, backflip (once), tiny_bounce,
+  beg_bounce, whisper, hold_bounce (holding a prop), dj_scratch, laugh.
+  `choreo.mjs` turns each into an AnimationClip, an AnimationMixer per dancer plays them on the beat grid and
+  crossfades between them; the engine keys the curves and adds its springs (the house bounce).
+- **Verb** `{"who": "leo" | [...], "do": "dance", "move": "chicken", "at", "until", "mirror", "amp", "face"}`.
+  `{"do": "dance", "copy": "leo", "delay": 1, "mirror": true}` copies another dancer one beat later. A dancer's
+  dance verbs run one after another; any other verb on them (fall, poof...) ends the dance there. Spins keep their
+  turns. Faces come from the move unless `face` is given.
+- **Beat shots:** `"shots": "beat"` or a shot list ending in `{"beat": {"from": "w9", "subjects": [...]}}` lets
+  three.js cut on the beat with punch-ins on downbeats; each cut turns until nobody blocks the lens, the camera
+  is inside nobody and the subject faces it. `"world_az": true` on a shot = az in the world, not relative to the
+  subject (use it on spinning subjects).
+- **Beat grid and music:** plan.json `"music": {"bpm": 102, "cues": [[beat, at, "up" | "bed" | "bpm" (value) |
+  "stop" | "drop"]]}`. `make_video.py voice` (or `music`) writes `audio/beats.json` (the grid the dances follow),
+  `audio/music.wav` (an original stand-in beat: 808, claps, hats, bells, following the tempo map, tape stop,
+  drop) and `audio/music_cues.json` (mix.py: "up" = dance break, loud and not ducked; "off" = silent).
+  `"pause_after": 6.0` on a beat opens a silent gap in the narration (a dance break); `"voice": {"speed": 1.0}`
+  overrides the voice speed for the video.
+- **The user's song:** `audio/song.mp3` + `python bounce/tools/song_swap.py <clip>` stretches it onto the same beat
+  grid (tempo detection + beat tracking, half/double time, the speed-ups, tape stop, drop), then
+  `make_video.py post` (no re-render).
+- **Preview in the browser:** `python bounce/threejs/make_preview.py <clip>` -> `<clip>/preview.html`, one
+  offline file: the real characters, camera cuts, captions and sound, in real time (a blocky stand-in set).
+- **Giant characters:** avatar.json `"scale"` (the monster is 2.8): the renderer scales the rig, `anim.Actor.scale`
+  scales bounds, framing, collisions and ground contact. Monster faces: `<avatar>/faces/<name>.png` beat the
+  shared faces.
+- **Verbs** `poof` (into a disco ball that drops, bounces and spins off: `{"roll": [dx, dy]}`), `unpoof` (pops
+  back out of the beat's disco-ball prop with `"of": who`), `leap_out` (`{"to": [x, y], "depth": 24}`: out of
+  a pit, a forward arc, a stomp), `fall_into` (topples back into a pit, dust and a boom).
+- **Beat extras:** `"effects": [{"at", "kind": "dust", "pos", "n", "spread"}]`, `"shake": ["w0"]` (camera shake),
+  `"frames"` boxes now count as props for the picture check (a clock, the hole).
+- **Set** `town_square` (saved): the hole at (0, -20) r 7.5 is a real 24-stud pit (setinfo `"pits"`: no second
+  hole is drawn around someone standing in it); the DJ booth at (17, -11) (DJ behind it at y -12.5); lampposts
+  (the first one at (-17, -8) has an arm toward +x to hang things from); trees and lampposts hide when they block
+  a shot. **Props:** disco_ball (hand or placed), shoe, speaker.
+- **Characters without Roblox:** `tools/paint_cast.py` paints outfits on the bundled body shapes (see
+  CHARACTERS.md); `tools/make_monster.py` builds the Boogie Monster.
+- **Checks:** BACK is skipped while the subject spins; picture words: disco/ball, dance, hole, square, shoe, worm,
+  robot, chicken, spin, dizzy, jellyfish, backflip, knot, music, poof, tripped, begged, climbs, copies, teeth.
 
 ## 4. Render
 

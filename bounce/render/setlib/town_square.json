@@ -1,0 +1,42 @@
+{
+  "use": "town square, plaza, downtown, the monster's hole, street dance party, DJ, Friday at noon",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [
+    -22,
+    -12,
+    22,
+    14
+  ],
+  "lanes": [],
+  "spots": [
+    [
+      -20,
+      8,
+      120
+    ],
+    [
+      20,
+      10,
+      240
+    ],
+    [
+      -24,
+      -2,
+      70
+    ],
+    [
+      26,
+      -4,
+      290
+    ]
+  ],
+  "pits": [
+    [
+      0,
+      -20,
+      7.5
+    ]
+  ]
+}

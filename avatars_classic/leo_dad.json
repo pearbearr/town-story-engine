@@ -1,0 +1,31 @@
+{
+  "name": "leo_dad",
+  "role": "Leo's dad (backflip)",
+  "height": 1.15,
+  "skin": "#E0AC86",
+  "paint": {
+    "top": {
+      "style": "polo",
+      "color": "#1D4ED8",
+      "collar": "#FFFFFF"
+    },
+    "bottom": {
+      "style": "slacks",
+      "color": "#C8A97E",
+      "shoes": "#6B4423",
+      "sole": "#3F2A14"
+    }
+  },
+  "hair_from": [
+    [
+      "doctor",
+      0
+    ],
+    [
+      "pizza_guy",
+      1
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

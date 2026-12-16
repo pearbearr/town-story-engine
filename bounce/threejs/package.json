@@ -1,0 +1,12 @@
+{
+  "name": "town-story-threejs",
+  "private": true,
+  "description": "three.js choreography for the bounce engine: dance moves on the beat, camera on the beat, browser preview",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

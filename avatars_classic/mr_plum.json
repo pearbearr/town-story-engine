@@ -1,0 +1,32 @@
+{
+  "name": "mr_plum",
+  "role": "Principal Plum",
+  "height": 1.15,
+  "skin": "#F5CDB0",
+  "paint": {
+    "top": {
+      "style": "suit",
+      "color": "#6B2D5C",
+      "tie": "#FACC15",
+      "inner": "#FFFFFF"
+    },
+    "bottom": {
+      "style": "slacks",
+      "color": "#4A1D40",
+      "shoes": "#111111",
+      "sole": "#111111"
+    }
+  },
+  "hair_from": [
+    [
+      "principal",
+      1
+    ],
+    [
+      "teacher",
+      1
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

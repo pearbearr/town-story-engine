@@ -1,0 +1,28 @@
+{
+  "name": "skater_kim",
+  "role": "Kim the skater (townsfolk)",
+  "height": 1.0,
+  "skin": "#F5CDB0",
+  "paint": {
+    "top": {
+      "style": "hoodie",
+      "color": "#FACC15",
+      "trim": "#CA8A04"
+    },
+    "bottom": {
+      "style": "jeans",
+      "color": "#60A5FA",
+      "ripped": true,
+      "shoes": "#111111",
+      "sole": "#FFFFFF"
+    }
+  },
+  "hair_from": [
+    [
+      "tess",
+      0
+    ]
+  ],
+  "face": "assets/generated/faces_classic/neutral.png",
+  "built_by": "tools/paint_cast.py"
+}

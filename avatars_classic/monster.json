@@ -1,0 +1,6 @@
+{
+  "name": "monster",
+  "role": "the Boogie Monster (giant, original; built by tools/make_monster.py)",
+  "height": 2.8,
+  "built_by": "tools/make_monster.py"
+}

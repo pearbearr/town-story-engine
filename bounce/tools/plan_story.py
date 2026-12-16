@@ -31,6 +31,8 @@ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (ou
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+dance (move | copy, until, mirror, amp): staged by the three.js choreographer on the music's beat grid, see
+tools/threejs_bridge.py; "shots": "beat" lets three.js cut the camera on the beat.
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -54,6 +56,7 @@ import crowd  # noqa: E402
 import setinfo  # noqa: E402
 import propinfo  # noqa: E402
 import use as U  # noqa: E402
+import threejs_bridge as TB  # noqa: E402  (three.js choreographer: "dance" verbs, beat-cut shots)
 
 F = anim.F30
 FPS = 24
@@ -446,6 +449,103 @@ def _depth_at(a, t):
     return d
 
 
+# ------------------------------------------------------------------ the Boogie Monster verbs (2026-12-16)
+
+DISCO_R = 0.62
+
+
+def _ball_path(t, x, y, roll, z0=2.6, step=1 / 24.0):
+    """Disco ball keys [t, x, y, yaw, z, pitch]: dropped from z0, bounces twice, rolls `roll` studs and stops."""
+    g = 30.0
+    keys = []
+    vz, z, tt = 0.0, z0, 0.0
+    rx, ry = roll
+    L = math.hypot(rx, ry) or 1.0
+    yaw = math.degrees(math.atan2(-rx, ry))
+    T = 1.4
+    while tt <= T + 1e-6:
+        u = min(1.0, tt / T)
+        d = L * (1 - (1 - u) ** 2)                       # rolls out and slows down
+        keys.append((round(t + tt, 4), x + rx * d / L, y + ry * d / L, yaw + 300.0 * d, max(0.0, z), 0.0))
+        vz -= g * step
+        z += vz * step
+        if z < 0 and vz < 0:
+            z, vz = 0.0, -vz * 0.42 if abs(vz) > 2.0 else 0.0
+        tt += step
+    return keys
+
+
+def poof_ball(S, a, t, d):
+    x, y = a.value("root.x", t), a.value("root.y", t)
+    a.show(t, False)
+    S.effect(t, "sparkle", pos=(x, y, 2.6), n=6, area=1.6)
+    S.effect(t, "dust", pos=(x, y, 0.0), n=8, spread=2.0)
+    S.effect(t, "sfx", name="ui_pop", gain=0.7)
+    S.effect(t + 0.02, "sfx", name="sparkle", gain=0.55)
+    roll = d.get("roll", [0.9, 0.6])
+    S.props.append(dict(kind="lib", prop="disco_ball", name=d.get("name", "disco ball"), said=True, of=a.name,
+                        pos=(x, y, 0.0), yaw=0, scale=1.0, size=propinfo.size("disco_ball"),
+                        vis=[[0.0, False], [t, True]], path=_ball_path(t, x, y, roll)))
+    S.effect(t + 0.45, "sfx", name="hit_soft_light", gain=0.3)
+
+
+def unpoof(S, a, t, d):
+    S.unpoofs = getattr(S, "unpoofs", []) + [(a.name, t)]      # their disco ball hides once the props exist
+    a.visible = [(0.0, False), (t, True)]
+    x, y = a.value("root.x", t), a.value("root.y", t)
+    J.hop(a, t, scene=S)
+    S.effect(t, "sparkle", pos=(x, y, 2.6), n=6, area=1.6)
+    S.effect(t, "sfx", name="sparkle", gain=0.6)
+    S.effect(t, "sfx", name="ui_pop", gain=0.5)
+
+
+def leap_out(S, a, t, d):
+    """Rise out of the pit and land in front of it: root.z from -depth up over the rim, a forward arc, a stomp."""
+    x0, y0 = a.value("root.x", t), a.value("root.y", t)
+    x1, y1 = d.get("to", (x0, y0 + 11.0))
+    dep = d.get("depth", 24.0)
+    k = getattr(a, "scale", 1.0)
+    a.no_pit = True
+    up, land = t + 0.42, t + 0.95
+    z = a.ch["root.z"]
+    z.key(0.0, -dep, "linear")
+    z.key(t, -dep, "linear")
+    z.key(up, 1.2 * k, "out")
+    z.key(t + 0.68, 2.2 * k, "out")
+    z.key(land, 0.0, "in")
+    for c, v0, v1 in (("root.x", x0, x1), ("root.y", y0, y1)):
+        ch = a.ch[c]
+        ch.key(0.0, v0, "linear")
+        ch.key(up - 0.1, v0, "linear")
+        ch.key(land, v1, "smooth")
+    A.pose(a, t + 0.1, {"arms.swing": (170, 170), "arms.raise": (-30, -30), "head.nod": -16, "torso.pitch": -8},
+           face=d.get("face", "evil"))
+    A.pose(a, land - 0.12, {"arms.swing": (60, 60), "arms.raise": (60, 60), "torso.pitch": 12, "head.nod": 10})
+    a.event(land, "land", heavy=3.0)
+    S.effect(t, "dust", pos=(x0, y0, 0.0), n=14, spread=6.0, size=1.0)
+    S.effect(t, "sfx", name="whoosh", gain=0.6)
+    S.effect(land, "dust", pos=(x1, y1, 0.0), n=12, spread=1.5 * k, size=0.35 * k)
+    S.effect(land, "sfx", name="thud", gain=1.0)
+    S.effect(land, "impact", pos=(x1, y1, 0.05), style="ground", radius=1.2 * k)
+    S.stomps = getattr(S, "stomps", []) + [land]
+
+
+def fall_into(S, a, t, d):
+    """Topple onto the back, slide over the hole and drop out of sight, with a dust burst and a boom."""
+    tx, ty = d.get("to", (0.0, -20.0))
+    dep = d.get("depth", 26.0)
+    a.no_pit = True
+    FL.fall_back(a, t, scene=S)
+    a.move(t + 0.12, 0.42, {"root.x": tx, "root.y": ty}, ease="in")
+    z = a.ch["root.z"]
+    z.key(t + 0.3, z.sample(t + 0.3), "linear")
+    z.key(t + 0.85, -dep, "in")
+    S.effect(t + 0.7, "dust", pos=(tx, ty, 0.0), n=18, spread=8.0, size=1.2)
+    S.effect(t + 0.7, "sfx", name="thud", gain=1.0)
+    S.effect(t + 0.72, "sfx", name="bodyfall", gain=0.9)
+    S.stomps = getattr(S, "stomps", []) + [t + 0.7]
+
+
 # ------------------------------------------------------------------ build one beat
 
 def build_beat(plan, i):
@@ -458,11 +558,12 @@ def build_beat(plan, i):
     if b.get("look"):
         S.look = b["look"]
     cast = plan.p["cast"]
-    who = set(b.get("place", {})) | {d["who"] for d in b.get("do", []) if "who" in d}
+    who = set(b.get("place", {})) | {n for d in b.get("do", []) if "who" in d for n in TB._names(d["who"])}
     actors = {}
     for k, name in enumerate(sorted(who)):
         x, y, yaw = (b.get("place", {}).get(name) or [-3.5 * (len(who) - 1) / 2 + 3.5 * k, 0.0, 0.0])[:3]
         actors[name] = S.actor(name, avatar=cast.get(name, name), x=x, y=y, yaw=yaw)
+        actors[name].scale = TB.avatar_scale(cast.get(name, name))
         pl = b.get("place", {}).get(name) or []
         if len(pl) > 3 and pl[3]:                      # 4th value: already sunk this deep (studs)
             actors[name].sink_start = pl[3]
@@ -470,6 +571,10 @@ def build_beat(plan, i):
             _sink_layer(actors[name])
             if BELLY:
                 girth_to(actors[name], 0.0, pl[3] / GIRTH_AT, 0.0)
+    for name, act in actors.items():                    # standing in a pit the set already has (town_square hole)
+        px0, py0 = act.ch["root.x"].default, act.ch["root.y"].default
+        if any(math.hypot(px0 - qx, py0 - qy) < qr + 1.0 for qx, qy, qr in setinfo.get(S.set).get("pits", [])):
+            act.no_pit = True
     for name, st in (b.get("bugs") or {}).items():      # "bugs": {"lily": 2} = starts the beat at that bug stage
         if name in actors:
             actors[name].bug_start = float(st)
@@ -481,9 +586,13 @@ def build_beat(plan, i):
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
+    dancers, choreo = TB.apply(S, plan.clip, b, at, T0, actors, b.get("do", []))   # three.js dances first
+    busy |= dancers
     for d in b.get("do", []):
         verb = d["do"]
         t = at(d.get("at", 0.0))
+        if verb == "dance":
+            continue
         if verb == "sfx":
             S.effect(t, "sfx", name=d["name"], gain=d.get("gain", 0.8), dur=d.get("dur"))
             continue
@@ -755,6 +864,18 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="ui_pop", gain=0.5)
         elif verb == "show":
             a.visible = [(0.0, False), (t, True)]
+        elif verb == "poof":                         # the Boogie Monster's rule: turned into a disco ball that drops,
+            poof_ball(S, a, t, d)                    # bounces and rolls ({"roll": [dx, dy]}, "name": "disco ball")
+            reactions.append((t, a))
+        elif verb == "unpoof":                       # pops back out of their disco ball (a beat prop with "of": who)
+            unpoof(S, a, t, d)
+            reactions.append((t, a))
+        elif verb == "leap_out":                     # the monster bursts out of his hole: {"to": [x, y], "depth": 24}
+            leap_out(S, a, t, d)
+            walkers.append((t, a))
+        elif verb == "fall_into":                    # topples back into his hole: {"to": [x, y], "depth": 26}
+            fall_into(S, a, t, d)
+            falls.append((t + 0.3, a))
         else:
             raise ValueError("unknown verb %r in beat %d" % (verb, i))
     for d in b.get("do", []):
@@ -813,6 +934,8 @@ def build_beat(plan, i):
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
                       yaw=pr.get("yaw", 0), scale=pr.get("scale", 1.0),
                       size=tuple(v * pr.get("scale", 1.0) for v in propinfo.size(pr["prop"])))
+            if pr.get("of"):                         # whose disco ball this is (unpoof pops them back out)
+                lp["of"] = pr["of"]
             if pr.get("path"):          # moving prop: [[t, x, y, yaw(, z, pitch, scale)], ...], t = seconds or "wN"
                 lp["path"] = [tuple([at(k[0]) if isinstance(k[0], str) else at(k[0])] + [float(v) for v in k[1:]])
                               for k in pr["path"]]
@@ -831,6 +954,10 @@ def build_beat(plan, i):
         said = bool(nm) and any(re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
         S.props.append(dict(kind="box", pos=tuple(pr["pos"]), size=tuple(pr["size"]), color=pr.get("color", "#a3a2a5"),
                             yaw=pr.get("yaw", 0), name=nm, said=said))
+    for who_, t_ in getattr(S, "unpoofs", []):         # popped back out: their disco ball goes
+        for pr in S.props:
+            if pr.get("of") == who_ and pr.get("prop") == "disco_ball":
+                pr["vis"] = [v for v in pr.get("vis", [[0.0, True]]) if v[0] < t_] + [[t_, False]]
     # extras
     info = setinfo.get(S.set)
     life = b.get("life", [4, 2] if info.get("lanes") else [0, 0])
@@ -847,10 +974,20 @@ def build_beat(plan, i):
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
+    for e in b.get("effects", []):                   # {"at", "kind": "dust" | "sparkle" | "impact", "pos", ...}
+        kw = {k: (tuple(v) if isinstance(v, list) else v) for k, v in e.items() if k not in ("at", "kind")}
+        S.effect(at(e.get("at", 0.0)), e["kind"], **kw)
+    if b.get("shake"):                               # "shake": [at, ...]: camera shakes (like a monster stomp)
+        S.stomps = getattr(S, "stomps", []) + [at(v) for v in b["shake"]]
     # shots
     group = list(actors.values())
-    if b.get("shots"):
+    beat_only = choreo is not None and choreo.get("shots") and not isinstance(b.get("shots"), list)
+    if beat_only:                                    # three.js cuts the camera on the beat
+        TB.beat_shots(S, choreo, T0, actors, C, _blocked)
+    elif b.get("shots"):
         for sh in b["shots"]:
+            if "beat" in sh:                         # three.js takes over from its "from" time (below)
+                continue
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
@@ -865,9 +1002,10 @@ def build_beat(plan, i):
                 def _res(n):                          # "prop:<name>" frames a prop (pos + size) like an actor
                     if isinstance(n, str) and n.startswith("prop:"):
                         pn = n[5:].lower()
-                        for pr in S.props:
-                            if pn in ((pr.get("name") or "").lower(), (pr.get("prop") or "").lower()):
-                                return dict(pos=pr["pos"], size=pr["size"], yaw=pr.get("yaw", 0))
+                        hits = [pr for pr in S.props
+                                if pn in ((pr.get("name") or "").lower(), (pr.get("prop") or "").lower())]
+                        for pr in sorted(hits, key=lambda q: bool(q.get("path"))):   # a prop lying still first
+                            return dict(pos=pr["pos"], size=pr["size"], yaw=pr.get("yaw", 0))
                         raise ValueError("beat %d: shot on unknown prop %r" % (i, n))
                     return actors[n]
                 subj = [_res(n) for n in on] if isinstance(on, list) else (_res(on) if on else group)
@@ -894,8 +1032,11 @@ def build_beat(plan, i):
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
+        if choreo is not None and choreo.get("shots"):
+            TB.beat_shots(S, choreo, T0, actors, C, _blocked)
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
+    TB.stomp_shakes(S, C)
     return S
 
 

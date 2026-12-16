@@ -30,8 +30,8 @@ python new_character.py coach --like dad --shirt-from principal --hair-from gary
 
 Then see them: `python tools/cast_picture.py coach` (saves `cast_lineup.png`).
 
-> Making characters needs **Roblox installed** on your computer (free from roblox.com/download), because the body
-> shapes come from it. Making videos with the existing characters doesn't need it.
+> Ways 1-3 need **Roblox installed** on your computer (free from roblox.com/download), because the body shapes come
+> from it. Way 4 (painted outfits) and making videos with the existing characters don't need it.
 
 ## Way 2: Your own clothing picture
 
@@ -74,6 +74,18 @@ python new_character.py sam --copy-user SomeRobloxName      # copies what that a
 
 **If it says "refused the API key":** check step 4 (legacy-asset, manage) and step 5 (IP addresses), and that the
 key hasn't expired. Delete the key at the same page any time to turn it off.
+
+## Way 4: Painted outfits (works on any computer, no Roblox, no account)
+
+Claude can paint brand-new clothes straight onto the body: a recipe in `avatars_classic/<name>.json` with a
+`"paint"` outfit (colours and a style), plus hair, hats or glasses borrowed from the bundled characters. This is how
+the Boogie Monster cast was made (Leo, Nova, Blaze, ...). See the top of `tools/paint_cast.py` for every style:
+t-shirts with a picture (lightning bolt, star, heart, music note, flame, letters), hoodies, track jackets, varsity
+jackets, polos, uniforms, chef jackets, suits; jeans, joggers, track pants, shorts with socks, ripped jeans.
+
+```
+python tools/paint_cast.py leo nova
+```
 
 ## Where characters live
 

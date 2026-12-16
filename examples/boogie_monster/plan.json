@@ -1,0 +1,8979 @@
+{
+ "cast": {
+  "leo": "leo",
+  "nova": "nova",
+  "blaze": "blaze",
+  "dad": "leo_dad",
+  "grandma": "leo_grandma",
+  "mailman": "mailman",
+  "plum": "mr_plum",
+  "dj": "dj_ray",
+  "monster": "monster",
+  "rosie": "chef_rosie",
+  "kim": "skater_kim",
+  "ben": "ben",
+  "mia": "mia",
+  "kai": "kai",
+  "ivy": "ivy",
+  "milo": "milo",
+  "dex": "dex",
+  "rosa": "rosa",
+  "tess": "tess",
+  "mom": "mom",
+  "lily": "lily",
+  "theo": "theo",
+  "zoe": "zoe"
+ },
+ "belly": false,
+ "voice": {
+  "speed": 1.0
+ },
+ "music": {
+  "bpm": 102,
+  "cues": [
+   [
+    4,
+    "w8",
+    "up"
+   ],
+   [
+    5,
+    0,
+    "bed"
+   ],
+   [
+    21,
+    "w6",
+    "bpm",
+    124
+   ],
+   [
+    22,
+    "w1",
+    "bpm",
+    146
+   ],
+   [
+    22,
+    "w1+0.30",
+    "up"
+   ],
+   [
+    23,
+    0,
+    "bed"
+   ],
+   [
+    26,
+    "w3+0.30",
+    "up"
+   ],
+   [
+    27,
+    0,
+    "bed"
+   ],
+   [
+    33,
+    0,
+    "bpm",
+    112
+   ],
+   [
+    46,
+    "w2+0.35",
+    "stop"
+   ],
+   [
+    50,
+    "w8",
+    "drop",
+    102
+   ]
+  ]
+ },
+ "beats": [
+  {
+   "text": "In this town, if you stop dancing, you turn into a disco ball.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "ben": [
+     -10.5,
+     -3.0,
+     30
+    ],
+    "kai": [
+     -5.5,
+     -2.5,
+     5
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 62,
+      "head.nod": 30,
+      "arms.swing": [
+       52,
+       60
+      ],
+      "lleg.swing": 62,
+      "rleg.swing": 62
+     },
+     "at": 0,
+     "face": "neutral",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "poof",
+     "at": 0.35,
+     "roll": [
+      1.6,
+      1.1
+     ]
+    },
+    {
+     "who": [
+      "kai"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "until": "w8",
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "poof",
+     "at": "w11-0.10",
+     "roll": [
+      -1.2,
+      1.5
+     ]
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "nova"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "dad",
+      "kim"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "mia"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "amount": 0.45
+    },
+    {
+     "at": "w3",
+     "on": [
+      "kai",
+      "nova"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 10
+    },
+    {
+     "at": "w8-0.15",
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w11",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "It's the Boogie Monster's rule.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "nova",
+      "blaze"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "dad",
+      "kim"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "mia"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "wide",
+     "height": "ground",
+     "az": 10,
+     "amount": 0.3
+    },
+    {
+     "at": "w3",
+     "on": "monster",
+     "size": "medium",
+     "height": "chest",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "He's as big as a house, and he never misses a beat.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "house": "a comparison (he's as big as a house)"
+   },
+   "place": {
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "stomp",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "nova"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "mia"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": -10,
+     "amount": 0.25
+    },
+    {
+     "at": "w8",
+     "on": "monster",
+     "size": "close",
+     "height": "ground",
+     "az": 25
+    }
+   ]
+  },
+  {
+   "text": "He lives in a hole under the town square.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "monster": [
+     0.0,
+     -20.0,
+     0,
+     9.0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ]
+   },
+   "frames": [
+    {
+     "name": "hole",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "size": [
+      15.0,
+      15.0,
+      2.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "nova"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hole",
+     "size": "wide",
+     "height": "top",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "monster",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Every Friday at noon, he climbs out, the music starts, and everybody dances.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "pause_after": 8.0,
+   "frames": [
+    {
+     "name": "clock",
+     "pos": [
+      0.0,
+      -47.4,
+      29.0
+     ],
+     "size": [
+      8.0,
+      1.0,
+      8.0
+     ]
+    }
+   ],
+   "place": {
+    "monster": [
+     0.0,
+     -20.0,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ],
+    "grandma": [
+     -8.0,
+     7.0,
+     10
+    ],
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "tess": [
+     13.0,
+     13.0,
+     -10
+    ],
+    "rosa": [
+     -10.0,
+     11.0,
+     10
+    ],
+    "dj": [
+     17.0,
+     -12.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "leap_out",
+     "at": "w5",
+     "to": [
+      0.0,
+      -9.5
+     ],
+     "depth": 24
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": "w8",
+     "face": "grin"
+    },
+    {
+     "who": "dj",
+     "do": "dance",
+     "move": "dj_scratch",
+     "at": "w8"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": -8,
+     "at": "w5"
+    },
+    {
+     "who": "nova",
+     "do": "look",
+     "turn": 0,
+     "nod": -8,
+     "at": "w5"
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": "w11",
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "nova",
+      "blaze",
+      "grandma"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": "w11",
+     "mirror": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "who": [
+      "dad",
+      "mailman",
+      "kim",
+      "tess"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": "w11",
+     "mirror": [
+      false,
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": "w11",
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "mia",
+      "rosa"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": "w11",
+     "mirror": [
+      false,
+      true
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:clock",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "monster",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.15,
+     "pose_at": "w5+0.68"
+    },
+    {
+     "at": "w8-0.05",
+     "on": "dj",
+     "size": "medium",
+     "height": "high",
+     "az": -20
+    },
+    {
+     "at": "w11-0.10",
+     "on": [
+      "leo",
+      "nova",
+      "grandma"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 10
+    },
+    {
+     "beat": {
+      "from": "w12+0.60",
+      "subjects": [
+       "monster",
+       "nova",
+       "leo"
+      ],
+      "every": 2,
+      "seed": 1
+     }
+    }
+   ]
+  },
+  {
+   "text": "He only goes back down when he gets bored.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ],
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "nova",
+      "blaze"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "dad",
+      "mailman",
+      "kim"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "mia"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": [
+      "leo",
+      "nova"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "He never gets bored.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "stomp",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": [
+      "leo"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "nova"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "wide",
+     "height": "ground",
+     "az": 20
+    }
+   ]
+  },
+  {
+   "text": "The mailman once danced so hard, his shoe flew off.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "mom": [
+     -13.5,
+     9.0,
+     10
+    ],
+    "tess": [
+     13.0,
+     13.0,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mailman",
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "until": "w6",
+     "amp": 1.25
+    },
+    {
+     "who": "mailman",
+     "do": "dance",
+     "move": "stomp",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": [
+      "nova"
+     ],
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "kim",
+      "tess"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "mom"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "shoe",
+     "name": "shoe",
+     "pos": [
+      9.5,
+      9.7,
+      0.3
+     ],
+     "show": "w7",
+     "path": [
+      [
+       "w7",
+       9.5,
+       9.7,
+       30.0,
+       0.3,
+       0.0
+      ],
+      [
+       "w7+0.07",
+       9.83,
+       10.12,
+       65.0,
+       0.87,
+       31.666666666666664
+      ],
+      [
+       "w7+0.15",
+       10.17,
+       10.53,
+       100.0,
+       1.33,
+       63.33333333333333
+      ],
+      [
+       "w7+0.23",
+       10.5,
+       10.95,
+       135.0,
+       1.69,
+       95.0
+      ],
+      [
+       "w7+0.30",
+       10.83,
+       11.37,
+       170.0,
+       1.93,
+       126.66666666666666
+      ],
+      [
+       "w7+0.38",
+       11.17,
+       11.78,
+       205.0,
+       2.07,
+       158.33333333333334
+      ],
+      [
+       "w7+0.45",
+       11.5,
+       12.2,
+       240.0,
+       2.1,
+       190.0
+      ],
+      [
+       "w7+0.53",
+       11.83,
+       12.62,
+       275.0,
+       2.02,
+       221.66666666666669
+      ],
+      [
+       "w7+0.60",
+       12.17,
+       13.03,
+       310.0,
+       1.83,
+       253.33333333333331
+      ],
+      [
+       "w7+0.68",
+       12.5,
+       13.45,
+       345.0,
+       1.54,
+       285.0
+      ],
+      [
+       "w7+0.75",
+       12.83,
+       13.87,
+       380.0,
+       1.13,
+       316.6666666666667
+      ],
+      [
+       "w7+0.82",
+       13.17,
+       14.28,
+       415.0,
+       0.62,
+       348.3333333333333
+      ],
+      [
+       "w7+0.90",
+       13.5,
+       14.7,
+       450.0,
+       0.0,
+       380.0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mailman",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "amount": 0.35
+    },
+    {
+     "at": "w7-0.12",
+     "on": "mailman",
+     "size": "wide",
+     "height": "ground",
+     "az": -35
+    }
+   ]
+  },
+  {
+   "text": "Grandma does the worm for three hours straight.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "grandma": [
+     -8.0,
+     7.0,
+     10
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "rosa": [
+     -10.0,
+     11.0,
+     10
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "dance",
+     "move": "worm",
+     "at": 0
+    },
+    {
+     "who": [
+      "leo"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "rosa"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "dad"
+     ],
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "3 HOURS",
+     "over": "grandma",
+     "show": "w6",
+     "z": 4.2,
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grandma",
+     "size": "medium",
+     "height": "ground",
+     "az": 20,
+     "amount": 0.3
+    },
+    {
+     "at": "w5",
+     "on": "grandma",
+     "size": "wide",
+     "height": "high",
+     "az": -30
+    }
+   ]
+  },
+  {
+   "text": "DJ Ray has played the same song for eleven years.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "dj": [
+     17.0,
+     -12.5,
+     0
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "dj",
+     "do": "dance",
+     "move": "dj_scratch",
+     "at": 0
+    },
+    {
+     "who": [
+      "mia"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "kim"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "11 YEARS",
+     "over": "dj",
+     "show": "w8",
+     "z": 7.4,
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dj",
+     "size": "medium",
+     "height": "high",
+     "az": -10,
+     "amount": 0.3
+    },
+    {
+     "at": "w8",
+     "on": "dj",
+     "size": "wide",
+     "height": "high",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "And when the principal stopped to answer his phone... Poof.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "plum": [
+     -13.5,
+     1.5,
+     25
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "plum",
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "until": "w4"
+    },
+    {
+     "who": "plum",
+     "do": "hold",
+     "item": "phone",
+     "at": "w4",
+     "until": "w9"
+    },
+    {
+     "who": "plum",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 44,
+      "head.tilt": -14,
+      "head.turn": -8
+     },
+     "at": "w4+0.05",
+     "face": "talk",
+     "keep": true
+    },
+    {
+     "who": "plum",
+     "do": "poof",
+     "at": "w9",
+     "roll": [
+      1.2,
+      1.4
+     ]
+    },
+    {
+     "who": [
+      "dad"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "plum",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w6",
+     "on": "plum",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w9-0.10",
+     "on": "plum",
+     "size": "medium",
+     "height": "ground",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Now he hangs from a lamppost.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "milo": [
+     -18.5,
+     12.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": [
+      "dad"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "milo"
+     ],
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -16.1,
+      -8.0,
+      6.3
+     ],
+     "scale": 1.25,
+     "path": [
+      [
+       0.0,
+       -16.1,
+       -8.0,
+       0.0,
+       6.3
+      ],
+      [
+       6.0,
+       -16.1,
+       -8.0,
+       240.0,
+       6.3
+      ]
+     ]
+    },
+    {
+     "pos": [
+      -16.1,
+      -8.0,
+      7.85
+     ],
+     "size": [
+      0.1,
+      0.1,
+      1.25
+     ],
+     "color": "#9ca3af"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w5",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:disco ball",
+     "size": "medium",
+     "height": "ground",
+     "az": 25,
+     "amount": 0.3
+    }
+   ]
+  },
+  {
+   "text": "I'm Leo, and I'm the worst dancer in town.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "grandma": [
+     -8.0,
+     7.0,
+     10
+    ],
+    "mom": [
+     -13.5,
+     9.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "flail",
+     "at": 0
+    },
+    {
+     "who": [
+      "nova",
+      "grandma"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "dad"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "mom"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "amount": 0.35
+    },
+    {
+     "at": "w5",
+     "on": [
+      "leo",
+      "nova",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "I have two left feet, and they don't get along.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "flail",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "groove",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": -25
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "When I dance, little kids point and laugh.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "lily": [
+     -10.3,
+     5.4,
+     -135.0
+    ],
+    "theo": [
+     -7.1,
+     8.6,
+     -135.0
+    ],
+    "zoe": [
+     -3.9,
+     11.8,
+     -135.0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "flail",
+     "at": 0
+    },
+    {
+     "who": [
+      "lily",
+      "theo",
+      "zoe"
+     ],
+     "do": "dance",
+     "move": "point_laugh",
+     "at": "w5-0.30"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w3",
+     "on": [
+      "lily",
+      "theo",
+      "zoe"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -135,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Every Friday, I barely make it.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tired",
+     "at": 0,
+     "until": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "flail",
+     "at": "w3",
+     "face": "pain"
+    },
+    {
+     "who": [
+      "nova"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "dad"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "My best friend Nova is the best dancer in town.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "mom": [
+     -13.5,
+     9.0,
+     10
+    ],
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "groove",
+     "at": 0,
+     "until": "w7"
+    },
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "freeze",
+     "at": "w7"
+    },
+    {
+     "who": [
+      "rosie",
+      "kim",
+      "mom",
+      "mailman"
+     ],
+     "do": "dance",
+     "move": "clap",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "clap",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nova",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "orbit"
+    },
+    {
+     "at": "w1",
+     "on": [
+      "nova",
+      "leo",
+      "kim"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "nova",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "She once danced so well, the monster clapped.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "pause_after": 2.0,
+   "place": {
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "groove",
+     "at": 0,
+     "until": "w6"
+    },
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "freeze",
+     "at": "w6"
+    },
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "groove",
+     "at": "w7+0.60"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "until": "w6",
+     "face": "grin"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "clap",
+     "at": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "clap",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nova",
+     "size": "medium",
+     "height": "chest",
+     "az": -20
+    },
+    {
+     "at": "w6-0.10",
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "beat": {
+      "from": "w7+0.60",
+      "subjects": [
+       "nova",
+       "monster",
+       "nova",
+       "leo"
+      ],
+      "every": 2,
+      "seed": 2
+     }
+    }
+   ]
+  },
+  {
+   "text": "She told me the monster's secret.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nova": [
+     0.6,
+     4.3,
+     70
+    ],
+    "leo": [
+     -2.6,
+     4.0,
+     -40
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "whisper",
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "nova"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "He copies every move he sees.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "nova",
+     "delay": 1,
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nova",
+      "monster"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 15
+    },
+    {
+     "at": "w3",
+     "on": "monster",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "He can't help it.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "nova",
+     "delay": 1,
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "laugh",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w2",
+     "on": [
+      "leo",
+      "nova"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "Then, this Friday, the music got faster.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "dj": [
+     17.0,
+     -12.5,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "grandma": [
+     -8.0,
+     7.0,
+     10
+    ],
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "tess": [
+     13.0,
+     13.0,
+     -10
+    ],
+    "rosa": [
+     -10.0,
+     11.0,
+     10
+    ],
+    "mom": [
+     -13.5,
+     9.0,
+     10
+    ],
+    "milo": [
+     -18.5,
+     12.5,
+     25
+    ],
+    "dex": [
+     16.0,
+     9.5,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "dj",
+     "do": "dance",
+     "move": "dj_scratch",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "monster",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      17.0,
+      -12.5
+     ],
+     "face": "evil"
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "nova",
+      "blaze",
+      "grandma"
+     ],
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "who": [
+      "dad",
+      "mailman",
+      "kim",
+      "tess",
+      "dex"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "mia",
+      "rosa",
+      "mom"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "who": [
+      "milo"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dj",
+     "size": "medium",
+     "height": "high",
+     "az": -15
+    },
+    {
+     "at": "w6-0.10",
+     "on": [
+      "nova",
+      "leo",
+      "grandma"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 20
+    }
+   ]
+  },
+  {
+   "text": "And faster.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "pause_after": 5.0,
+   "place": {
+    "dj": [
+     17.0,
+     -12.5,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "grandma": [
+     -8.0,
+     7.0,
+     10
+    ],
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "tess": [
+     13.0,
+     13.0,
+     -10
+    ],
+    "rosa": [
+     -10.0,
+     11.0,
+     10
+    ],
+    "mom": [
+     -13.5,
+     9.0,
+     10
+    ],
+    "milo": [
+     -18.5,
+     12.5,
+     25
+    ],
+    "dex": [
+     16.0,
+     9.5,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "dj",
+     "do": "dance",
+     "move": "dj_scratch",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "stomp",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": [
+      "leo",
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false,
+      true
+     ],
+     "amp": 1.15
+    },
+    {
+     "who": [
+      "nova",
+      "blaze",
+      "grandma"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false
+     ],
+     "amp": 1.15
+    },
+    {
+     "who": [
+      "dad",
+      "mailman",
+      "kim",
+      "tess",
+      "dex"
+     ],
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false,
+      true,
+      false
+     ],
+     "amp": 1.15
+    },
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false
+     ],
+     "amp": 1.15
+    },
+    {
+     "who": [
+      "mia",
+      "rosa",
+      "mom"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false
+     ],
+     "amp": 1.15
+    },
+    {
+     "who": [
+      "milo"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false
+     ],
+     "amp": 1.15
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "nova",
+      "blaze"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "beat": {
+      "from": "w1+0.40",
+      "subjects": [
+       "nova",
+       "monster",
+       "leo",
+       "dad"
+      ],
+      "every": 2,
+      "seed": 3
+     }
+    }
+   ]
+  },
+  {
+   "text": "Nova tripped. She stopped dancing for one second. Poof.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "dance",
+     "move": "groove",
+     "at": 0,
+     "until": "w1-0.40"
+    },
+    {
+     "who": "nova",
+     "do": "fall",
+     "at": "w1+0.15",
+     "face": "shock"
+    },
+    {
+     "who": "nova",
+     "do": "face",
+     "face": "terror",
+     "at": "w3"
+    },
+    {
+     "who": "nova",
+     "do": "poof",
+     "at": "w8",
+     "roll": [
+      -1.6,
+      0.4
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "blaze",
+     "do": "dance",
+     "move": "two_step",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nova",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w3",
+     "on": "nova",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "at": "w8-0.10",
+     "on": "nova",
+     "size": "medium",
+     "height": "chest",
+     "az": 30
+    }
+   ]
+  },
+  {
+   "text": "My best friend was a disco ball.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "item": "disco_ball",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "hold_bounce",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "amount": 0.35
+    },
+    {
+     "at": "w5",
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "I begged the monster to stop the music.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     -29.5
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "beg_bounce",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "laugh",
+     "at": 0
+    },
+    {
+     "who": "blaze",
+     "do": "dance",
+     "move": "two_step",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "high",
+     "az": 20
+    },
+    {
+     "at": "w5",
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "He just danced harder.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "pause_after": 4.0,
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "stomp",
+     "at": 0,
+     "amp": 1.3,
+     "face": "evil"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "blaze",
+     "do": "dance",
+     "move": "two_step",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "dance",
+     "move": "bounce",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "wide",
+     "height": "ground",
+     "az": 0
+    },
+    {
+     "beat": {
+      "from": "w3+0.40",
+      "subjects": [
+       "monster",
+       "leo",
+       "monster",
+       "blaze"
+      ],
+      "every": 2,
+      "seed": 5
+     }
+    }
+   ]
+  },
+  {
+   "text": "Blaze tried to out-dance him.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "blaze": [
+     4.5,
+     0.0,
+     -25
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "blaze",
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "until": "w3"
+    },
+    {
+     "who": "blaze",
+     "do": "dance",
+     "move": "raise_roof",
+     "at": "w3"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "dance",
+     "move": "bounce",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "blaze",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "amount": 0.3
+    },
+    {
+     "at": "w3",
+     "on": [
+      "blaze",
+      "monster"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "He lasted nine seconds. Poof.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "blaze": [
+     4.5,
+     0.0,
+     -25
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "blaze",
+     "do": "dance",
+     "move": "tired",
+     "at": 0,
+     "until": "w4"
+    },
+    {
+     "who": "blaze",
+     "do": "poof",
+     "at": "w4",
+     "roll": [
+      1.3,
+      1.0
+     ]
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "9 SECONDS",
+     "pos": [
+      4.5,
+      0.0,
+      7.0
+     ],
+     "show": "w2",
+     "hide": "w4",
+     "color": "#f472b6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "blaze",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w4-0.10",
+     "on": "blaze",
+     "size": "medium",
+     "height": "ground",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "Dad tried a backflip. Poof.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "dad": [
+     -8.5,
+     2.5,
+     20
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "until": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "dance",
+     "move": "backflip",
+     "at": "w1",
+     "face": "joy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "dizzy",
+     "at": "w4-0.25"
+    },
+    {
+     "who": "dad",
+     "do": "poof",
+     "at": "w4",
+     "roll": [
+      1.0,
+      -1.2
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "ground",
+     "az": 30,
+     "amount": 0.2
+    },
+    {
+     "at": "w4-0.10",
+     "on": "dad",
+     "size": "wide",
+     "height": "chest",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "Soon, disco balls were rolling all over the square.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "milo": [
+     -18.5,
+     12.5,
+     25
+    ],
+    "dex": [
+     16.0,
+     9.5,
+     -25
+    ],
+    "rosa": [
+     -10.0,
+     11.0,
+     10
+    ],
+    "tess": [
+     13.0,
+     13.0,
+     -10
+    ],
+    "mom": [
+     -13.5,
+     9.0,
+     10
+    ],
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ],
+    "grandma": [
+     -8.0,
+     7.0,
+     10
+    ],
+    "dj": [
+     17.0,
+     -12.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": [
+      "rosie"
+     ],
+     "do": "dance",
+     "move": "shimmy",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "kim",
+      "dex",
+      "tess",
+      "mailman"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "who": [
+      "mia",
+      "rosa",
+      "mom"
+     ],
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "mirror": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "who": [
+      "ivy"
+     ],
+     "do": "dance",
+     "move": "two_step",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "milo"
+     ],
+     "do": "dance",
+     "move": "bounce",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": [
+      "grandma"
+     ],
+     "do": "dance",
+     "move": "raise_roof",
+     "at": 0,
+     "mirror": [
+      false
+     ]
+    },
+    {
+     "who": "dj",
+     "do": "dance",
+     "move": "dj_scratch",
+     "at": 0
+    },
+    {
+     "who": "rosie",
+     "do": "poof",
+     "at": "w1-0.55",
+     "roll": [
+      1.8,
+      1.2
+     ]
+    },
+    {
+     "who": "kim",
+     "do": "poof",
+     "at": "w1-0.33",
+     "roll": [
+      -2.0,
+      1.6
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "poof",
+     "at": "w1-0.11",
+     "roll": [
+      -1.5,
+      2.2
+     ]
+    },
+    {
+     "who": "ivy",
+     "do": "poof",
+     "at": "w1+0.11",
+     "roll": [
+      2.88,
+      -0.65
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "poof",
+     "at": "w1+0.33",
+     "roll": [
+      2.6,
+      -1.0
+     ]
+    },
+    {
+     "who": "dex",
+     "do": "poof",
+     "at": "w1+0.55",
+     "roll": [
+      -2.78,
+      -0.02
+     ]
+    },
+    {
+     "who": "rosa",
+     "do": "poof",
+     "at": "w1+0.77",
+     "roll": [
+      2.0,
+      -2.0
+     ]
+    },
+    {
+     "who": "tess",
+     "do": "poof",
+     "at": "w1+0.99",
+     "roll": [
+      -2.54,
+      -0.86
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "poof",
+     "at": "w1+1.21",
+     "roll": [
+      1.6,
+      2.0
+     ]
+    },
+    {
+     "who": "mailman",
+     "do": "poof",
+     "at": "w1+1.43",
+     "roll": [
+      -2.2,
+      1.0
+     ]
+    },
+    {
+     "who": "grandma",
+     "do": "poof",
+     "at": "w1+1.65",
+     "roll": [
+      2.83,
+      -0.55
+     ]
+    },
+    {
+     "who": "dj",
+     "do": "poof",
+     "at": "w1+1.87",
+     "roll": [
+      -1.8,
+      2.8
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "stomp",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "rosie",
+      "kim",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "top",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "leo",
+      "prop:disco ball"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 20
+    },
+    {
+     "at": "w8-0.25",
+     "on": "prop:disco ball",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "I was the last one dancing.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "flail",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "monster"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 10
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "The monster leaned down and smiled with all three hundred teeth.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -8.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 30,
+      "head.nod": -14,
+      "arms.swing": [
+       55,
+       55
+      ],
+      "arms.raise": [
+       48,
+       48
+      ]
+     },
+     "at": 0,
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w10-0.20",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 15,
+     "amount": 0.4
+    },
+    {
+     "at": "w8",
+     "on": "monster",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "That's when I remembered Nova's secret.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     -25
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": -30,
+     "nod": 25,
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": 0,
+     "at": "w5"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w5",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "high",
+     "az": -20
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "He copies every move he sees.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     -20
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "disco_point",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 1,
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "monster"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 20
+    },
+    {
+     "at": "w5",
+     "on": "monster",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "So I did what I do best.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "monster": [
+     0.0,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "monster_groove",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": -10,
+     "amount": 0.5
+    }
+   ]
+  },
+  {
+   "text": "I danced terribly.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "flail",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 1,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I did the robot. He did the robot.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "robot",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 2,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I flapped like a chicken. He flapped like a chicken.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "chicken",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 2,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I spun until I was dizzy. He spun until he was dizzy.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "spin",
+     "at": 0,
+     "until": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "dizzy",
+     "at": "w2"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 2,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w11-0.20",
+     "on": [
+      "leo",
+      "monster"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Then I did my worst move ever.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 1,
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "amount": 0.55,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The jellyfish.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "jellyfish",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 2,
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": -20,
+     "amount": 0.3,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "He tried to copy it.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "jellyfish",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "copy": "leo",
+     "delay": 1,
+     "at": 0,
+     "amp": 1.2,
+     "face": "worried"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "monster"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "monster",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "His legs tied in a knot.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "knot",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "jellyfish",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": -15,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "monster",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And he fell right back into his hole.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -4.5,
+     2.5,
+     -20
+    ],
+    "monster": [
+     3.0,
+     -9.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "knot",
+     "at": 0,
+     "until": "w2",
+     "face": "terror"
+    },
+    {
+     "who": "monster",
+     "do": "fall_into",
+     "at": "w2",
+     "to": [
+      0.0,
+      -20.0
+     ],
+     "depth": 26
+    },
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 40,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "leo",
+      "monster"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": -10,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The whole square shook.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ]
+   },
+   "frames": [
+    {
+     "name": "hole",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "size": [
+      15.0,
+      15.0,
+      2.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shake": [
+    0.0,
+    0.45
+   ],
+   "effects": [
+    {
+     "at": 0.0,
+     "kind": "dust",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "n": 16,
+     "spread": 8.0,
+     "size": 1.2
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.05,
+     0.9
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hole",
+     "size": "wide",
+     "height": "high",
+     "az": 10
+    },
+    {
+     "at": "w3",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "The music stopped.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ]
+   },
+   "frames": [
+    {
+     "name": "hole",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "size": [
+      15.0,
+      15.0,
+      2.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hole",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Every disco ball popped back into a person.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "blaze": [
+     5.8,
+     1.0,
+     0
+    ],
+    "dad": [
+     -7.5,
+     1.3,
+     0
+    ],
+    "rosie": [
+     -13.7,
+     6.7,
+     0
+    ],
+    "kim": [
+     11.5,
+     6.1,
+     0
+    ],
+    "mia": [
+     9.5,
+     -0.3,
+     0
+    ],
+    "ivy": [
+     8.88,
+     -3.65,
+     0
+    ],
+    "milo": [
+     -15.9,
+     11.5,
+     0
+    ],
+    "dex": [
+     13.22,
+     9.48,
+     0
+    ],
+    "rosa": [
+     -8.0,
+     9.0,
+     0
+    ],
+    "tess": [
+     10.46,
+     12.14,
+     0
+    ],
+    "mom": [
+     -11.9,
+     11.0,
+     0
+    ],
+    "mailman": [
+     6.8,
+     10.5,
+     0
+    ],
+    "grandma": [
+     -5.17,
+     6.45,
+     0
+    ],
+    "dj": [
+     15.2,
+     -9.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "blaze",
+     "do": "unpoof",
+     "at": "w3-0.50"
+    },
+    {
+     "who": "dad",
+     "do": "unpoof",
+     "at": "w3-0.37"
+    },
+    {
+     "who": "rosie",
+     "do": "unpoof",
+     "at": "w3-0.24"
+    },
+    {
+     "who": "kim",
+     "do": "unpoof",
+     "at": "w3-0.11"
+    },
+    {
+     "who": "mia",
+     "do": "unpoof",
+     "at": "w3+0.02"
+    },
+    {
+     "who": "ivy",
+     "do": "unpoof",
+     "at": "w3+0.15"
+    },
+    {
+     "who": "milo",
+     "do": "unpoof",
+     "at": "w3+0.28"
+    },
+    {
+     "who": "dex",
+     "do": "unpoof",
+     "at": "w3+0.41"
+    },
+    {
+     "who": "rosa",
+     "do": "unpoof",
+     "at": "w3+0.54"
+    },
+    {
+     "who": "tess",
+     "do": "unpoof",
+     "at": "w3+0.67"
+    },
+    {
+     "who": "mom",
+     "do": "unpoof",
+     "at": "w3+0.80"
+    },
+    {
+     "who": "mailman",
+     "do": "unpoof",
+     "at": "w3+0.93"
+    },
+    {
+     "who": "grandma",
+     "do": "unpoof",
+     "at": "w3+1.06"
+    },
+    {
+     "who": "dj",
+     "do": "unpoof",
+     "at": "w3+1.19"
+    },
+    {
+     "who": "blaze",
+     "do": "face",
+     "face": "shock",
+     "at": "w3+0.60"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "shock",
+     "at": "w3+0.60"
+    },
+    {
+     "who": "rosie",
+     "do": "face",
+     "face": "shock",
+     "at": "w3+0.60"
+    },
+    {
+     "who": "kim",
+     "do": "face",
+     "face": "shock",
+     "at": "w3+0.60"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      5.8,
+      1.0,
+      0.0
+     ],
+     "yaw": 22,
+     "of": "blaze"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -7.5,
+      1.3,
+      0.0
+     ],
+     "yaw": 189,
+     "of": "dad"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -13.7,
+      6.7,
+      0.0
+     ],
+     "yaw": 42,
+     "of": "rosie"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      11.5,
+      6.1,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "kim"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      9.5,
+      -0.3,
+      0.0
+     ],
+     "yaw": 347,
+     "of": "mia"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      8.88,
+      -3.65,
+      0.0
+     ],
+     "yaw": 128,
+     "of": "ivy"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -15.9,
+      11.5,
+      0.0
+     ],
+     "yaw": 181,
+     "of": "milo"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      13.22,
+      9.48,
+      0.0
+     ],
+     "yaw": 357,
+     "of": "dex"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.0,
+      9.0,
+      0.0
+     ],
+     "yaw": 329,
+     "of": "rosa"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      10.46,
+      12.14,
+      0.0
+     ],
+     "yaw": 339,
+     "of": "tess"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -11.9,
+      11.0,
+      0.0
+     ],
+     "yaw": 293,
+     "of": "mom"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      6.8,
+      10.5,
+      0.0
+     ],
+     "yaw": 195,
+     "of": "mailman"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -5.17,
+      6.45,
+      0.0
+     ],
+     "yaw": 10,
+     "of": "grandma"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      15.2,
+      -9.7,
+      0.0
+     ],
+     "yaw": 62,
+     "of": "dj"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "prop:disco ball"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": [
+      "leo",
+      "dad",
+      "grandma"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Even Nova.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     -30
+    ],
+    "nova": [
+     1.1,
+     5.0,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "unpoof",
+     "at": "w0"
+    },
+    {
+     "who": "nova",
+     "do": "hug",
+     "to": "leo",
+     "at": "w1+0.25",
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -8.9,
+      -1.9,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "ben"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -6.7,
+      -1.0,
+      0.0
+     ],
+     "yaw": 273,
+     "of": "kai"
+    },
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      1.1,
+      5.0,
+      0.0
+     ],
+     "yaw": 292,
+     "of": "nova"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "nova"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Well, almost every disco ball.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {},
+   "props": [
+    {
+     "prop": "disco_ball",
+     "name": "disco ball",
+     "pos": [
+      -16.1,
+      -8.0,
+      6.3
+     ],
+     "scale": 1.25,
+     "path": [
+      [
+       0.0,
+       -16.1,
+       -8.0,
+       0.0,
+       6.3
+      ],
+      [
+       6.0,
+       -16.1,
+       -8.0,
+       240.0,
+       6.3
+      ]
+     ]
+    },
+    {
+     "pos": [
+      -16.1,
+      -8.0,
+      7.85
+     ],
+     "size": [
+      0.1,
+      0.1,
+      1.25
+     ],
+     "color": "#9ca3af"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w2",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:disco ball",
+     "size": "medium",
+     "height": "ground",
+     "az": 25,
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Now every Friday, the whole town does my jellyfish.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "pause_after": 10.0,
+   "place": {
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ],
+    "blaze": [
+     8.5,
+     2.0,
+     -10
+    ],
+    "dad": [
+     -8.5,
+     2.5,
+     10
+    ],
+    "grandma": [
+     -8.0,
+     7.0,
+     10
+    ],
+    "mailman": [
+     9.0,
+     9.5,
+     -10
+    ],
+    "kim": [
+     13.5,
+     4.5,
+     -20
+    ],
+    "rosie": [
+     -15.5,
+     5.5,
+     20
+    ],
+    "mia": [
+     11.0,
+     -2.5,
+     -10
+    ],
+    "ivy": [
+     6.0,
+     -3.0,
+     -5
+    ],
+    "tess": [
+     13.0,
+     13.0,
+     -10
+    ],
+    "rosa": [
+     -10.0,
+     11.0,
+     10
+    ],
+    "mom": [
+     -13.5,
+     9.0,
+     10
+    ],
+    "milo": [
+     -18.5,
+     12.5,
+     25
+    ],
+    "dex": [
+     16.0,
+     9.5,
+     -25
+    ],
+    "dj": [
+     17.0,
+     -12.5,
+     0
+    ],
+    "monster": [
+     0.0,
+     -20.0,
+     0,
+     8.0
+    ]
+   },
+   "do": [
+    {
+     "who": [
+      "leo",
+      "nova",
+      "grandma",
+      "dad"
+     ],
+     "do": "dance",
+     "move": "tiny_bounce",
+     "at": 0,
+     "until": "w8",
+     "face": "happy"
+    },
+    {
+     "who": [
+      "blaze",
+      "mailman",
+      "kim",
+      "rosie",
+      "mia",
+      "ivy",
+      "tess",
+      "rosa",
+      "mom",
+      "milo",
+      "dex"
+     ],
+     "do": "dance",
+     "move": "sway",
+     "at": 0,
+     "until": "w8",
+     "mirror": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "who": [
+      "leo",
+      "nova",
+      "blaze",
+      "dad",
+      "grandma",
+      "mailman",
+      "kim",
+      "rosie",
+      "mia",
+      "ivy",
+      "tess",
+      "rosa",
+      "mom",
+      "milo",
+      "dex"
+     ],
+     "do": "dance",
+     "move": "jellyfish",
+     "at": "w8",
+     "face": "joy"
+    },
+    {
+     "who": "dj",
+     "do": "dance",
+     "move": "dj_scratch",
+     "at": 0
+    },
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "jellyfish",
+     "at": "w8+1.50",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "nova",
+      "grandma"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w8-0.10",
+     "on": [
+      "leo",
+      "nova"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "beat": {
+      "from": "w8+1.00",
+      "subjects": [
+       "leo",
+       "nova",
+       "dad",
+       "mailman"
+      ],
+      "every": 2,
+      "seed": 7
+     }
+    }
+   ]
+  },
+  {
+   "text": "Even the monster.",
+   "set": "town_square",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "monster": [
+     0.0,
+     -20.0,
+     0,
+     8.0
+    ],
+    "leo": [
+     -2.5,
+     4.0,
+     0
+    ],
+    "nova": [
+     3.0,
+     4.5,
+     0
+    ]
+   },
+   "frames": [
+    {
+     "name": "hole",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "size": [
+      15.0,
+      15.0,
+      2.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "monster",
+     "do": "dance",
+     "move": "jellyfish",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": [
+      "leo",
+      "nova"
+     ],
+     "do": "dance",
+     "move": "jellyfish",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "monster",
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "amount": 0.3
+    }
+   ]
+  }
+ ]
+}

@@ -129,6 +129,7 @@ class Actor:
         self.pitch_legs = 0.0    # 1 = legs counter-swing torso.pitch after the springs so planted feet stay down
         self.pivot_z = -1.0      # root.pivot point below the torso centre: -1 = hips, -3 = feet
         self._nospring = {}     # channel -> [(t0, t1)]: spring off (follows keys exactly) inside the window
+        self.scale = 1.0         # body size (avatar.json "scale"; the giant monster is ~2.8): bounds, ground contact
         self.layers = []        # callables (actor, t) -> {channel: additive offset}
         self.face_keys = []     # (t, face name) for expression swaps
         self.events = []        # recorded key moments (see event())
@@ -163,7 +164,7 @@ class Actor:
         p = {c: self.ch[c].sample(t) for c in ALL}
         T = _euler(joint_eulers(p)["Torso"])
         hx, hy, _ = _mv(T, (0, 0, self.pivot_z))
-        dx, dy = -hx * pv, -hy * pv
+        dx, dy = -hx * pv * self.scale, -hy * pv * self.scale
         yw = math.radians(p["root.yaw"])
         return dx * math.cos(yw) - dy * math.sin(yw), dx * math.sin(yw) + dy * math.cos(yw)
 
@@ -336,14 +337,14 @@ class Actor:
             # so that point stays where it was (horizontal only; height is handled by ground contact)
             T = _euler(eul["Torso"])
             hx, hy, _ = _mv(T, (0, 0, self.pivot_z))
-            dx, dy = -hx * pv, -hy * pv
+            dx, dy = -hx * pv * self.scale, -hy * pv * self.scale
             yw = math.radians(p["root.yaw"])
             x += dx * math.cos(yw) - dy * math.sin(yw)
             y += dx * math.sin(yw) + dy * math.cos(yw)
         z = p["root.z"]
         g = max(0.0, min(1.0, p["root.ground"]))
         if g > 0:
-            z = z - g * lowest_point(eul)
+            z = z - g * lowest_point(eul) * self.scale
         return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
 
     def bounds(self, t, hair=0.6):
@@ -351,6 +352,11 @@ class Actor:
         top=z of the head top incl. a hair/hat allowance). For camera framing of sitting/lying/jumping bodies."""
         w = self.world(t)
         pts, head = body_points(w["eul"])
+        k = self.scale
+        if k != 1.0:
+            pts = [(px * k, py * k, pz * k) for px, py, pz in pts]
+            head = (head[0] * k, head[1] * k, head[2] * k)
+            hair *= k
         yw = w["yaw"]
         c, s_ = math.cos(yw), math.sin(yw)
         lx, ly, lz = w["loc"]
@@ -359,7 +365,7 @@ class Actor:
         hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
         mn = tuple(min(q[i] for q in wp) for i in range(3))
         mx = tuple(max(q[i] for q in wp) for i in range(3))
-        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
+        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 * k + hair))
 
     def event(self, t, name, **data):
         """Record a key moment of a move (e.g. "land", "impact", "contact", "sit", "stop") so cameras and
@@ -682,7 +688,8 @@ class Scene:
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
-                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)})
+                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
+                    no_pit=[a.name for a in self.actors if getattr(a, "no_pit", False)])
 
     def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):
         """Body-overlap check: pairs of visible actors whose posed boxes (shrunk by `shrink` studs) overlap by more

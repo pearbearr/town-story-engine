@@ -1,7 +1,8 @@
 """Checks that everything this project needs is on your computer, and fixes what it can.
 
     python setup_check.py           look only, change nothing
-    python setup_check.py --fix     also install what is missing (Python packages, FFmpeg, Blender) and update an old Blender
+    python setup_check.py --fix     also install what is missing (Python packages, FFmpeg, Node.js + three.js, Blender)
+                                    and update an old Blender
     python setup_check.py --kokoro  also set up the free offline voice (Kokoro, ~340 MB download)
 
 Every line says OK, or what is wrong and exactly what to do about it.
@@ -134,6 +135,29 @@ def get_blender(upgrade):
             run(["brew", "upgrade", "--cask", "blender"])  # only works if brew installed it in the first place
 
 
+def check_node(fix):
+    """Node.js runs three.js, which plans the dance moves and the camera on the beat (bounce/threejs)."""
+    tj = os.path.join(ROOT, "bounce", "threejs")
+    node = shutil.which("node")
+    if not node and fix:
+        if have_winget():
+            run(["winget", "install", "-e", "--id", "OpenJS.NodeJS.LTS", "--accept-source-agreements",
+                 "--accept-package-agreements"])
+        elif MAC and shutil.which("brew"):
+            run(["brew", "install", "node"])
+        node = shutil.which("node")
+    if not node:
+        return bad("Node.js (runs three.js, which plans the dance moves)",
+                   "Install the LTS version free from https://nodejs.org (normal settings), then close and "
+                   "reopen the terminal and run the check again.")
+    if not os.path.isdir(os.path.join(tj, "node_modules", "three")):
+        if fix and shutil.which("npm"):
+            run([shutil.which("npm"), "install", "--no-audit", "--no-fund"], cwd=tj)   # npm.cmd on Windows
+        if not os.path.isdir(os.path.join(tj, "node_modules", "three")):
+            return bad("three.js is not installed yet", "Run:  python setup_check.py --fix")
+    ok("Node.js + three.js (dance moves)")
+
+
 def check_blender(fix):
     import settings
     exe = settings.blender_exe(required=False)
@@ -220,6 +244,7 @@ def main():
     check_python()
     check_packages(a.fix)
     check_ffmpeg(a.fix)
+    check_node(a.fix)
     check_blender(a.fix)
     if not any("package" in p for p in problems):
         check_voice(a.kokoro)
